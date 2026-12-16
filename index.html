@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>오슬기 포트폴리오</title>
+<meta name="claude:search" content="SNS 콘텐츠 디자이너의 반응형 웹 포트폴리오입니다. 첫 화면은 선명한 파란 바탕에 큰 portfolio 글자가 떠오르고, 아래로 클라이언트별 카드뉴스·릴스·월페이퍼·시즌 스킨이 밝고 깔끔한 화면에 정리돼 있습니다. 이미지를 누르면 시리즈 전체를 넘겨 보고 릴스는 바로 재생할 수 있으며, 연락처 위에는 작업물이 흐르는 콜라주가 있습니다. 파랑·라벤더·민트 팔레트의 미니멀한 디자이너 포트폴리오 사이트입니다.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
+<link rel="preload" href="fonts/outfit-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Outfit";src:url(fonts/outfit-latin-wght.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+:root{color-scheme:light;
+  --bg:#ffffff;--ink:#17181f;--muted:#666a7a;--line:#e5e7f0;--soft:#f2f3f9;
+  --blue:#4567ff;--blue-d:#2f49e3;--lav:#c4caff;--lav-l:#eef0ff;--mint:#4ebe9e;--cream:#fefedf;--accent:var(--blue);
+  --en:"Outfit","Pretendard Variable",Pretendard,sans-serif;
+  --kr:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  --g:max(5vw,16px)}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+html.lock{overflow:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--kr);letter-spacing:-.01em;word-break:keep-all;overflow-wrap:break-word;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+h1,h2,h3,h4,p{margin:0}
+.wrap{max-width:1240px;margin-inline:auto}
+.band{padding:clamp(56px,8vw,120px) var(--g)}
+.scroll{overflow-x:auto;scrollbar-width:none}.scroll::-webkit-scrollbar{display:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* header: sits on the blue hero, turns solid after it */
+.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px;padding-inline:var(--g);background:rgba(255,255,255,.95);border-bottom:1px solid var(--line);transition:background .35s,color .35s,border-color .35s;animation:drop .7s ease both .5s}
+.top.over{background:transparent;color:#fff;border-color:transparent}
+.logo{font:700 17px/1 var(--en);text-decoration:none;white-space:nowrap;transition:opacity .35s}
+.top.over .logo{opacity:0;pointer-events:none}
+.top nav{display:flex;gap:clamp(14px,3vw,40px)}
+.top nav a{font:500 15px/1 var(--en);text-decoration:none;padding:10px 0;white-space:nowrap;transition:color .2s,opacity .2s}
+.top nav a:hover{color:var(--blue)}.top.over nav a:hover{color:#fff;opacity:.7}
+@media(max-width:420px){.logo{font-size:15px}.top nav{gap:12px}.top nav a{font-size:14px}}
+
+/* hero: one blue field, the word, the years and the name */
+.hero{position:relative;margin-top:-64px;min-height:max(560px,100svh);display:grid;place-items:center;padding:96px var(--g);background:var(--blue);color:#fff;overflow:hidden}
+.hw{display:inline-grid;gap:clamp(12px,1.8vw,26px)}
+.ttl{font:700 clamp(60px,19.4vw,318px)/.92 var(--en);letter-spacing:-.05em;white-space:nowrap;padding-bottom:.05em}
+.tw span:nth-child(3){margin-right:.05em}.tw span:nth-child(4){margin-right:.02em}
+.tw span{display:inline-block;animation:rise 1s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*65ms + .15s)}
+.tw i{display:inline-block;width:.15em;height:.15em;border-radius:50%;background:var(--mint);margin-left:.05em;animation:pop .7s cubic-bezier(.3,1.7,.5,1) both 1s}
+.hmeta{display:flex;justify-content:space-between;gap:16px;padding-inline:.4%;font:500 clamp(14px,1.35vw,20px)/1.2 var(--en);animation:fade .8s ease both 1.2s}
+.cue{position:absolute;left:0;right:0;bottom:24px;margin-inline:auto;width:max-content;display:grid;justify-items:center;gap:10px;font:500 13px/1 var(--en);text-decoration:none;animation:fade .8s ease both 1.5s}
+.cue::after{content:"";width:1px;height:38px;background:#fff;transform-origin:top;animation:drip 2.2s cubic-bezier(.6,0,.4,1) infinite 2.3s}
+@keyframes rise{from{opacity:0;transform:translateY(.45em) rotate(8deg)}}
+@keyframes pop{from{transform:scale(0)}}
+@keyframes fade{from{opacity:0;translate:0 14px}}
+@keyframes drop{from{opacity:0;translate:0 -10px}}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}45%{transform:scaleY(1);transform-origin:top}55%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@media(max-width:640px){.hero{min-height:max(520px,88svh)}.cue{bottom:18px}}
+
+/* statement */
+.say{text-align:center}
+.dots{display:flex;justify-content:center;gap:8px;margin-bottom:26px}
+.dots i{width:12px;height:12px;border-radius:50%;background:var(--blue)}
+.dots i:nth-child(2){background:var(--lav)}.dots i:nth-child(3){background:var(--mint)}
+.say-k{font-size:clamp(27px,4vw,52px);font-weight:700;line-height:1.3;letter-spacing:-.04em}
+.say-s{margin:22px auto 0;max-width:36em;color:var(--muted);font-size:clamp(15px,1.3vw,18px)}
+.say-s b{color:var(--ink)}
+
+/* client band */
+.clients{background:var(--lav);color:var(--ink);overflow:hidden;white-space:nowrap;padding:18px 0}
+.ctrack{display:inline-flex;animation:slide 38s linear infinite}
+.ctrack span{font-size:clamp(18px,2vw,24px);font-weight:700;letter-spacing:-.02em;padding-right:56px;position:relative}
+.ctrack span::after{content:"";position:absolute;right:24px;top:50%;width:8px;height:8px;border-radius:50%;background:var(--blue);transform:translateY(-50%)}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* section head */
+.sh{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 24px;padding-bottom:18px;margin-bottom:clamp(20px,3vw,32px);border-bottom:1px solid var(--ink)}
+.sh h2,.me h2{font:700 clamp(44px,7.4vw,108px)/.92 var(--en);letter-spacing:-.05em}
+.sh h2::after,.me h2::after{content:"";display:inline-block;width:.15em;height:.15em;border-radius:50%;background:var(--mint);margin-left:.05em}
+.sh p{color:var(--muted);font-size:15px}
+.pills{display:flex;gap:8px;margin-bottom:8px}
+.pills a{flex:none;border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-size:14px;font-weight:600;text-decoration:none}
+.pills a:hover{border-color:var(--blue);color:var(--blue)}
+
+/* client */
+.client{padding-block:clamp(36px,5vw,72px);border-bottom:1px solid var(--line)}
+.client:last-child{border-bottom:0;padding-bottom:0}
+.ch{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:16px 56px;margin-bottom:clamp(24px,3vw,36px)}
+.ch h3{font-size:clamp(32px,4.6vw,56px);font-weight:800;letter-spacing:-.04em;line-height:1.05}
+.ch .en{font:600 15px/1.4 var(--en);color:var(--muted);margin-top:8px}
+.period{font:600 15px/1.4 var(--en);color:var(--blue);margin-bottom:10px}
+.desc{margin-bottom:16px;max-width:62ch}
+.tags,.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
+.tags li,.chips li{background:var(--lav-l);color:var(--blue-d);border-radius:999px;padding:6px 14px;font-size:13.5px;font-weight:600}
+@media(max-width:760px){.ch{grid-template-columns:minmax(0,1fr)}}
+.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.fimg{display:block;overflow:hidden;border-radius:14px;background:var(--soft)}
+.fimg img,.card img,.opics img{width:100%;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.fimg:hover img,.card:hover img,.opics button:hover img{transform:scale(1.035)}
+.fcap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;margin:12px 0 clamp(36px,5vw,56px);font-size:15px}
+.fcap span{color:var(--muted)}
+@media(max-width:700px){.feat{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--g)*-1);padding-inline:var(--g);scrollbar-width:none}.feat>*{flex:0 0 78%;scroll-snap-align:center}}
+.client h4{display:flex;align-items:baseline;gap:10px;font-size:17px;font-weight:800;margin-bottom:16px}
+.client h4 span{font-size:13.5px;font-weight:500;color:var(--muted)}
+.mas{columns:4 150px;column-gap:16px;margin-bottom:clamp(28px,4vw,48px)}
+.card{display:inline-block;width:100%;margin:0 0 22px;break-inside:avoid;vertical-align:top}
+.ph{position:relative;display:block;overflow:hidden;border-radius:12px;background:var(--soft)}
+.card .t{display:block;font-weight:700;font-size:15px;margin-top:10px;line-height:1.4}
+.card .m{display:block;font-size:13.5px;color:var(--muted)}
+.cnt{position:absolute;top:10px;right:10px;background:rgba(255,255,255,.94);color:var(--ink);font:600 12.5px/1 var(--en);padding:6px 9px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.picks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 16px;margin-bottom:clamp(26px,3.4vw,40px)}
+.picks .card,.more .card{margin:0}
+.more{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px 12px;margin-bottom:clamp(28px,4vw,48px)}
+.more .t{font-size:14px}.more .m{font-size:13px}
+@media(max-width:1000px){.more{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.picks{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}}
+@media(max-width:640px){.more{gap:14px 8px}.more .t{font-size:13px;margin-top:8px}.more .m{font-size:12px}}
+/* + tile: blurred stack that fans out like the wallpaper */
+.plus .pk{aspect-ratio:4/5;overflow:visible;background:none;border-radius:0}
+.pl{position:absolute;top:0;left:0;right:8%;bottom:6%;border-radius:12px;overflow:hidden;background:var(--soft);transform-origin:50% 100%;transition:transform .75s cubic-bezier(.2,.9,.25,1.18),opacity .5s ease;box-shadow:0 12px 26px -18px rgba(0,0,0,.55)}
+.card.plus .pl img{width:100%;height:100%;object-fit:cover;transform:scale(1.1)}
+.pl::after{content:"";position:absolute;inset:0;border-radius:inherit;background:rgba(255,255,255,.3);box-shadow:inset 0 0 0 1px rgba(255,255,255,.9)}
+.q0{z-index:3}.q0::after{background:rgba(255,255,255,.34)}
+.q1{z-index:2;opacity:.85;transform:translate(4.5%,3.6%) rotate(2.2deg)}
+.q2{z-index:1;opacity:.62;transform:translate(8.5%,6.6%) rotate(4.4deg)}
+.pg{position:absolute;inset:0;z-index:1;display:grid;place-content:center;justify-items:center;gap:10px;text-align:center;color:var(--ink)}
+.pi{width:clamp(40px,4.2vw,54px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:var(--blue);color:#fff;box-shadow:0 8px 20px -10px rgba(0,0,0,.6);transition:transform .7s cubic-bezier(.2,.9,.25,1.18),background .3s,color .3s}
+.pg b{font-size:13.5px;font-weight:800;letter-spacing:-.02em}
+.plus:hover .q0,.plus:focus-visible .q0,.plus.tap .q0{transform:translate(-2.5%,-2.5%) rotate(-2.2deg)}
+.plus:hover .q1,.plus:focus-visible .q1,.plus.tap .q1{opacity:.92;transition-delay:.05s;transform:translate(7.5%,3%) rotate(5deg)}
+.plus:hover .q2,.plus:focus-visible .q2,.plus.tap .q2{opacity:.75;transition-delay:.1s;transform:translate(13%,5%) rotate(9.5deg)}
+.plus:hover .pi,.plus:focus-visible .pi,.plus.tap .pi{transform:rotate(90deg) scale(1.08);background:var(--mint);color:#fff}
+@media(max-width:640px){.pg{gap:6px}.pg b{font-size:12px}}
+.wall{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,2fr);gap:20px 56px;align-items:start;margin-bottom:clamp(28px,4vw,48px)}
+.winfo{color:var(--muted);max-width:30em}
+.stacks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px clamp(18px,3vw,40px)}
+.stack{--px:0;--py:0;display:block;width:100%;--glass:rgba(255,255,255,.4);--gl:rgba(255,255,255,.95)}
+.sw{display:block;padding-bottom:22%}
+.sk{position:relative;display:block;aspect-ratio:1}
+.ly,.fr{position:absolute;inset:0;border-radius:18px;overflow:hidden;transform-origin:50% 100%;transition:transform .75s cubic-bezier(.2,.9,.25,1.18),opacity .5s ease}
+.ly img,.fr img{width:100%;height:100%;object-fit:cover}
+.ly{box-shadow:0 14px 30px -18px rgba(0,0,0,.45)}
+.ly::after{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--glass);box-shadow:inset 0 0 0 1px var(--gl)}
+.fr{z-index:4;background:var(--soft);box-shadow:0 22px 44px -24px rgba(0,0,0,.55),inset 0 0 0 1px var(--gl);transform:perspective(1100px) rotateX(calc(var(--py)*-4deg)) rotateY(calc(var(--px)*5deg))}
+.fr .cnt{z-index:1}
+.l1{z-index:3;opacity:.9;transform:translate3d(calc(var(--px)*-6px),4.4%,0) scale(.94)}
+.l2{z-index:2;opacity:.72;transform:translate3d(calc(var(--px)*-12px),8.6%,0) scale(.88)}
+.l3{z-index:1;opacity:.52;transform:translate3d(calc(var(--px)*-18px),12.6%,0) scale(.82)}
+.stack:hover .fr,.stack:focus-visible .fr,.stack.tap .fr{transform:perspective(1100px) translateY(-2.5%) rotateX(calc(var(--py)*-4deg)) rotateY(calc(var(--px)*5deg))}
+.stack:hover .l1,.stack:focus-visible .l1,.stack.tap .l1{opacity:.95;transform:translate3d(calc(var(--px)*-12px),8%,0) scale(.95) rotate(-3.2deg)}
+.stack:hover .l2,.stack:focus-visible .l2,.stack.tap .l2{opacity:.8;transition-delay:.05s;transform:translate3d(calc(var(--px)*-22px),14%,0) scale(.9) rotate(2.6deg)}
+.stack:hover .l3,.stack:focus-visible .l3,.stack.tap .l3{opacity:.62;transition-delay:.1s;transform:translate3d(calc(var(--px)*-32px),20%,0) scale(.85) rotate(-1.6deg)}
+.stack .t{display:block;font-weight:800;font-size:17px;margin-top:6px}
+.stack .m{display:block;font-size:14px;color:var(--muted)}
+@media(max-width:760px){.wall{grid-template-columns:minmax(0,1fr)}.stacks{gap:16px}.ly,.fr{border-radius:12px}.stack .t{font-size:15px}.stack .m{font-size:13px}}
+/* photo edits: small instagram-like grid */
+.igr{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,2fr);gap:20px 56px;align-items:start;margin-bottom:clamp(36px,5vw,60px)}
+.ig{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;max-width:600px;border-radius:12px;overflow:hidden;background:var(--line)}
+.igt{position:relative;display:block;aspect-ratio:4/5;overflow:hidden;background:var(--soft)}
+.igt img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.igt:hover img{transform:scale(1.05)}
+.igc{position:absolute;top:7px;right:7px;line-height:0}
+.igo{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;padding:10px;background:linear-gradient(transparent 40%,rgba(0,0,0,.66));color:#fff;opacity:0;transition:opacity .3s}
+.igt:hover .igo,.igt:focus-visible .igo{opacity:1}
+.igo b{font-size:13px;line-height:1.3;font-weight:700}
+.igo span{font:600 11px/1.3 var(--en);opacity:.85}
+@media(hover:none){.igo{opacity:1;background:linear-gradient(transparent 58%,rgba(0,0,0,.6))}}
+@media(max-width:760px){.igr{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.ig{gap:2px;border-radius:10px}.igo{display:none}.igc{top:5px;right:5px}.igc svg{width:15px;height:15px}}
+/* season skins: swipeable season sets with a bento of every piece */
+.sea{container-type:inline-size;margin-bottom:6px}
+.sea-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.sea-tabs{display:flex;flex-wrap:wrap;gap:6px}
+.sea-tabs button{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border:1px solid var(--line);border-radius:999px;font-weight:700;font-size:14px;transition:background .3s,color .3s,border-color .3s}
+.sea-tabs i{width:9px;height:9px;border-radius:50%;background:var(--c)}
+.sea-tabs button:hover{border-color:var(--blue)}
+.sea-tabs button[aria-current=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
+.sea-ctl{display:flex;align-items:center;gap:8px}
+.sea-n{font:600 13px var(--en);color:var(--muted);min-width:4.4em;text-align:center}
+.sea-ctl button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:16px}
+.sea-ctl button:hover:not(:disabled){border-color:var(--blue);background:var(--blue);color:#fff}
+.sea-ctl button:disabled{opacity:.3;cursor:default}
+.sea-track{--sw:min(88cqi,880px);position:relative;display:flex;gap:clamp(10px,1.6vw,18px);overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;padding:4px calc((100cqi - var(--sw))/2) 10px;scrollbar-width:none;cursor:grab}
+.sea-track::-webkit-scrollbar{display:none}
+.sea-track.drag{scroll-snap-type:none;scroll-behavior:auto;cursor:grabbing;user-select:none}
+.ss{flex:0 0 var(--sw);scroll-snap-align:center;border-radius:22px;padding:clamp(12px,2vw,22px);background:var(--tint);transition:opacity .55s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.ss:not(.on){opacity:.4;transform:scale(.955)}
+.s-spring{--tint:#eef5dd}.s-summer{--tint:#dff1f6}
+.s-autumn{--tint:#fbeadb}.s-winter{--tint:#e9ebfa}
+.ssh{display:flex;align-items:baseline;gap:10px;margin:0 2px 12px}
+.ssh b{font:800 clamp(20px,2.2vw,26px)/1 var(--en);letter-spacing:-.03em}
+.ssh b::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-right:9px;vertical-align:.12em}
+.ssh span{font-size:14px;font-weight:600;color:var(--muted)}
+.ssh i{margin-left:auto;font-style:normal;font-size:13px;color:var(--muted)}
+.bento{display:grid;gap:clamp(8px,1.2vw,12px);grid-template-columns:1fr 1.2333fr .48295fr .48295fr;grid-template-areas:"m m m m" "p t a b"}
+.bento button{position:relative;display:block;overflow:hidden;border-radius:12px;background:var(--soft);box-shadow:0 1px 2px rgba(0,0,0,.06),0 14px 28px -20px rgba(0,0,0,.45);transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s}
+.bento img{width:100%;height:100%;object-fit:cover;-webkit-user-drag:none}
+.bm{grid-area:m;aspect-ratio:1902/796}.bp{grid-area:p;aspect-ratio:1}.bt{grid-area:t;aspect-ratio:740/600}
+.ba{grid-area:a;aspect-ratio:170/352}.bb{grid-area:b;aspect-ratio:170/352}
+.ba,.bb{border-radius:10px!important}
+.ss.on .bento button:hover{transform:translateY(-4px);box-shadow:0 2px 4px rgba(0,0,0,.08),0 22px 34px -20px rgba(0,0,0,.5)}
+.bento em{position:absolute;left:8px;bottom:8px;font:700 11.5px/1 var(--kr);font-style:normal;color:#fff;background:rgba(17,17,20,.72);padding:6px 8px;border-radius:999px;white-space:nowrap;opacity:0;transform:translateY(4px);transition:opacity .3s,transform .3s}
+.bb em{display:none}
+.ss.on .bento button:hover em,.bento button:focus-visible em{opacity:1;transform:none}
+@media(max-width:640px){
+  .sea-top{gap:10px;margin-bottom:12px}.sea-tabs button{min-height:36px;padding:0 13px;font-size:13.5px}.sea-ctl{display:none}
+  .ssh i{display:none}
+  .bento{grid-template-columns:1fr .48295fr .48295fr;grid-template-areas:"m m m" "p a b" "t t t"}
+  .bento button{border-radius:9px}.ss{border-radius:16px}
+}
+.skins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 18px}
+.skins .card{margin:0}
+@media(max-width:640px){.skins{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--g)*-1);padding-inline:var(--g);scrollbar-width:none}.skins>*{flex:0 0 86%;scroll-snap-align:center}}
+
+/* reels */
+.tint{background:var(--lav-l)}
+.vids{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 16px}
+.vid .ph{aspect-ratio:9/16;border-radius:16px;background:#dfe3ff}
+.vid img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.vid:hover img{transform:scale(1.04)}
+.vid .play{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(255,255,255,.95);color:var(--blue);display:grid;place-items:center;transition:transform .25s}
+.vid:hover .play{transform:scale(1.1)}
+.vid .dur{position:absolute;right:10px;bottom:10px;background:rgba(255,255,255,.94);color:var(--ink);font:600 12.5px/1 var(--en);padding:6px 8px;border-radius:6px}
+.vid em{position:absolute;left:10px;top:10px;font:700 12px/1 var(--en);font-style:normal;background:var(--mint);color:var(--ink);padding:5px 7px;border-radius:6px}
+.vid .t{display:block;font-weight:700;font-size:16px;margin-top:12px}
+.vid .m{display:block;font-size:13.5px;color:var(--muted)}
+@media(max-width:860px){.vids{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--g)*-1);padding-inline:var(--g);scrollbar-width:none}.vids>*{flex:0 0 58%;scroll-snap-align:start}}
+.rh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;font-size:20px;font-weight:800;margin:clamp(48px,6vw,80px) 0 18px;padding-top:24px;border-top:1px solid #d3d8fb}
+.rh span{font-size:14px;font-weight:500;color:var(--muted)}
+.reels{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.reel .ph{aspect-ratio:9/16;border-radius:14px;background:#dfe3ff}
+.reel img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.reel:hover img{transform:scale(1.04)}
+.reel .t{display:block;font-weight:700;font-size:15px;margin-top:10px}
+.reel .m{display:block;font-size:13.5px;color:var(--muted)}
+@media(max-width:860px){.reels{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--g)*-1);padding-inline:var(--g);scrollbar-width:none}.reels>*{flex:0 0 38%;scroll-snap-align:start}}
+.rsub{color:var(--muted);font-size:15px;margin:-8px 0 20px}
+.rnote{font:600 15px/1.4 var(--en);color:var(--blue);margin:clamp(36px,4vw,56px) 0 6px}
+.rlists{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px}
+.rl{padding:14px 0;border-top:1px solid #d3d8fb}
+.rl h4{font-size:16px;font-weight:800;margin-bottom:6px}
+.rl h4 span{font:600 13.5px var(--en);color:var(--muted);margin-left:6px}
+.rl p{font-size:14.5px;color:#3d4152}
+@media(max-width:760px){.rlists{grid-template-columns:minmax(0,1fr)}}
+
+/* others */
+.oth{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.ocard{border:1px solid var(--line);border-radius:18px;padding:clamp(16px,2vw,22px);display:grid;gap:16px;align-content:start}
+.ocard h3{font-size:21px;font-weight:800;letter-spacing:-.02em}
+.ocard .period{margin:2px 0 4px}
+.ocard .m{color:var(--muted);font-size:14.5px}
+.opics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}
+.opics.wide{grid-template-columns:2.67fr 1fr}
+.opics button{display:block;overflow:hidden;border-radius:10px;background:var(--soft)}
+@media(max-width:700px){.oth{grid-template-columns:minmax(0,1fr)}}
+
+/* about */
+.soft{background:var(--cream)}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:40px 72px}
+.me h2{margin-bottom:28px}
+.name{font-size:clamp(30px,3.6vw,42px);font-weight:800;letter-spacing:-.04em;line-height:1.1}
+.name span{font:700 .5em var(--en);color:var(--muted);letter-spacing:-.01em;margin-left:6px}
+.role{font-weight:700;color:var(--blue);margin:8px 0 22px}
+.me p+p{margin-top:12px}
+.row{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:8px 20px;padding:20px 0;border-top:1px solid #e9e8c4}
+.row:first-child{border-top:1px solid var(--ink)}
+.row h3{font-size:15px;font-weight:800}
+.co{font-size:18px}.co span{color:var(--muted);font-size:15px}
+.row .m{color:var(--muted);font-size:14.5px}
+.cl{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.cl li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;font-size:15px}
+.cl .p{font:600 13.5px/1.6 var(--en);color:var(--blue);text-align:right}
+.cl .w{grid-column:1/-1;font-size:13.5px;color:var(--muted)}
+@media(max-width:860px){.about{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.row{grid-template-columns:minmax(0,1fr)}}
+
+/* contact: blue bookend with the moving wall of work on top */
+.ctb{background:var(--blue);color:#fff;overflow:hidden}
+.flow{position:relative;height:clamp(380px,46vw,640px);display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(10px,1.2vw,16px);margin-inline:-3vw;overflow:hidden}
+.flow::before,.flow::after{content:"";position:absolute;left:0;right:0;height:24%;z-index:1;pointer-events:none}
+.flow::before{top:0;background:linear-gradient(var(--blue),rgba(69,103,255,0))}
+.flow::after{bottom:0;background:linear-gradient(rgba(69,103,255,0),var(--blue))}
+.fc{will-change:transform;animation:up 64s linear infinite}
+.fc img{width:100%;border-radius:14px;margin-bottom:clamp(10px,1.2vw,16px);background:rgba(255,255,255,.18)}
+.f1,.f3,.f5{animation-name:dn}
+.f1{animation-duration:78s}.f2{animation-duration:70s}.f3{animation-duration:86s}.f4{animation-duration:66s}.f5{animation-duration:80s}.f6{animation-duration:72s}
+@keyframes up{to{transform:translateY(-50%)}}
+@keyframes dn{from{transform:translateY(-50%)}to{transform:translateY(0)}}
+@media(max-width:1000px){.flow{grid-template-columns:repeat(5,minmax(0,1fr))}.f5,.f6{display:none}}
+@media(max-width:640px){.flow{grid-template-columns:repeat(3,minmax(0,1fr));margin-inline:-9vw}.f3,.f4{display:none}}
+.ct-in{padding-top:clamp(20px,3vw,40px)}
+.ctb .sh{border-color:#fff}.ctb .sh p{color:#fff}
+.ct{display:grid}
+.crow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding:clamp(16px,2.4vw,26px) 0;border-bottom:1px solid rgba(255,255,255,.4)}
+.k{width:5.5em;font:500 14px var(--en)}
+.big{font:700 clamp(26px,4.8vw,60px)/1.1 var(--en);letter-spacing:-.035em;text-decoration:none;overflow-wrap:anywhere}
+.big.sm{font-size:clamp(20px,3vw,34px);font-family:var(--kr)}
+a.big:hover{color:var(--cream)}
+.copy{margin-left:auto;min-height:44px;padding:0 20px;border:1.5px solid #fff;border-radius:999px;font-weight:700;font-size:14px}
+.copy:hover{background:#fff;color:var(--blue)}
+.foot{padding:26px var(--g) 40px;border-top:1px solid rgba(255,255,255,.3);font-size:13.5px}
+.foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:60;background:rgba(10,10,12,.95);color:#fff;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.lb[hidden]{display:none}
+.lb-top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px var(--g)}
+.lb-title{font-weight:700;font-size:15px}
+.lb button{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:18px;color:#fff;border:1px solid rgba(255,255,255,.28)}
+.lb button:hover:not(:disabled){background:#fff;color:#111}
+.lb button:disabled{opacity:.3;cursor:default}
+.lb-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.lb-track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:center;display:grid;place-items:center;padding:4px var(--g);margin:0;overflow:hidden}
+.slide img{max-width:100%;max-height:calc(100svh - 140px);width:auto;height:auto;object-fit:contain;border-radius:8px}
+.slide video{max-width:100%;max-height:calc(100svh - 150px);width:auto;height:auto;aspect-ratio:9/16;border-radius:10px;background:#000}
+.slide.tall{place-items:start center;overflow-y:auto}
+.slide.tall img{max-height:none;width:min(100%,620px)}
+.lb-nav{display:flex;align-items:center;justify-content:center;gap:18px;padding:10px 16px 16px}
+.lb-count{font:600 14px var(--en);min-width:4em;text-align:center}
+
+</style>
+</head>
+<body>
+<header class="top over">
+  <a class="logo" href="#top">OH SEUL GI</a>
+  <nav aria-label="주요 메뉴"><a href="#work">work</a><a href="#reels">reels</a><a href="#about">about</a><a href="#contact">contact</a></nav>
+</header>
+<main>
+
+<section class="hero" id="top" aria-label="오슬기 포트폴리오 첫 화면">
+  <div class="hw">
+    <h1 class="ttl" aria-label="portfolio"><span class="tw" aria-hidden="true"><span style="--i:0">p</span><span style="--i:1">o</span><span style="--i:2">r</span><span style="--i:3">t</span><span style="--i:4">f</span><span style="--i:5">o</span><span style="--i:6">l</span><span style="--i:7">i</span><span style="--i:8">o</span><i></i></span></h1>
+    <p class="hmeta"><span>2024 – 2026</span><span>OH SEUL GI</span></p>
+  </div>
+  <a class="cue" href="#intro">scroll</a>
+</section>
+<section class="band say" id="intro">
+  <div class="wrap">
+    <p class="dots" aria-hidden="true"><i></i><i></i><i></i></p>
+    <p class="say-k">스크롤을 멈추게 하는 이미지,<br>끝까지 보게 만드는 영상.</p>
+    <p class="say-s">지자체·공공기관 SNS 채널의 카드뉴스, 릴스, 월페이퍼, 시즌 스킨을 만들어 온 디자이너 <b>오슬기</b>입니다.</p>
+  </div>
+</section>
+<div class="clients" aria-label="클라이언트">
+  <div class="ctrack"><span>하남시</span><span>남양주시</span><span>인천광역시의회</span><span>화성도시공사</span><span>수원도시공사</span><span>김포시</span><span>인천 남동구</span><span>하남시</span><span>남양주시</span><span>인천광역시의회</span><span>화성도시공사</span><span>수원도시공사</span><span>김포시</span><span>인천 남동구</span></div>
+</div>
+<section class="band" id="work">
+  <div class="wrap">
+    <div class="sh"><h2>work</h2><p>메인 클라이언트 · 이미지를 누르면 시리즈 전체를 볼 수 있어요</p></div>
+    <nav class="pills scroll" aria-label="클라이언트 바로가기"><a href="#hanam">하남시</a><a href="#namyangju">남양주시</a><a href="#incheon">인천광역시의회</a></nav>
+    
+  <article class="client" id="hanam">
+    <div class="ch">
+      <div><h3>하남시</h3><p class="en">Hanam City</p></div>
+      <div><p class="period">2025.12 — 2026.12</p><p class="desc">하남시 공식 SNS(블로그·인스타그램·페이스북)의 카드뉴스와 릴스, 월간 배경화면, 계절별 채널 스킨을 제작했습니다. 시 캐릭터 하남이·방울이를 활용한 콘텐츠와 AI 릴스까지 함께 만들었습니다.</p><ul class="tags"><li>카드뉴스</li><li>릴스</li><li>AI 릴스</li><li>월페이퍼</li><li>시즌 스킨</li><li>캐릭터 활용</li></ul></div>
+    </div>
+    
+    <div class="picks"><button class="card" data-g="hanam-l0" data-i="0" aria-label="골목형상점가 크게 보기"><span class="ph"><img src="img/t/hanam_alley_1.webp" width="560" height="700" alt="하남시 골목형상점가 카드뉴스 표지" loading="lazy" decoding="async"><span class="cnt">3장</span></span><span class="t">골목형상점가</span><span class="m">2026.11</span></button><button class="card" data-g="hanam-l1" data-i="0" aria-label="하남 30초 프로젝트 · 숏폼 영상 공모전 크게 보기"><span class="ph"><img src="img/t/hanam_shortform_1.webp" width="560" height="700" alt="하남시 하남 30초 프로젝트 · 숏폼 영상 공모전 카드뉴스 표지" loading="lazy" decoding="async"><span class="cnt">2장</span></span><span class="t">하남 30초 프로젝트 · 숏폼 영상 공모전</span><span class="m">2026.09</span></button><button class="card" data-g="hanam-l2" data-i="0" aria-label="국내 자매도시 할인혜택 안내 크게 보기"><span class="ph"><img src="img/t/hanam_sister.webp" width="560" height="700" alt="하남시 국내 자매도시 할인혜택 안내 카드뉴스 표지" loading="lazy" decoding="async"></span><span class="t">국내 자매도시 할인혜택 안내</span><span class="m">2026.09</span></button><button class="card" data-g="hanam-l3" data-i="0" aria-label="물놀이 안전수칙 크게 보기"><span class="ph"><img src="img/t/hanam_watersafety.webp" width="560" height="700" alt="하남시 물놀이 안전수칙 카드뉴스 표지" loading="lazy" decoding="async"></span><span class="t">물놀이 안전수칙</span><span class="m">2026.08</span></button></div><div class="more"><button class="card" data-g="hanam-0" data-i="0" aria-label="워크온 걷기 챌린지 크게 보기"><span class="ph"><img src="img/t/hanam_walkon_1.webp" width="560" height="700" alt="하남시 워크온 걷기 챌린지 카드뉴스 표지" loading="lazy" decoding="async"><span class="cnt">2장</span></span><span class="t">워크온 걷기 챌린지</span><span class="m">2026.12</span></button><button class="card" data-g="hanam-1" data-i="0" aria-label="반려동물 문화축제 안내 크게 보기"><span class="ph"><img src="img/t/hanam_petfest_1.webp" width="560" height="700" alt="하남시 반려동물 문화축제 안내 카드뉴스 표지" loading="lazy" decoding="async"><span class="cnt">2장</span></span><span class="t">반려동물 문화축제 안내</span><span class="m">2026.10</span></button><button class="card" data-g="hanam-2" data-i="0" aria-label="청정하계 시스템 안내 크게 보기"><span class="ph"><img src="img/t/hanam_valley_1.webp" width="560" height="700" alt="하남시 청정하계 시스템 안내 카드뉴스 표지" loading="lazy" decoding="async"><span class="cnt">2장</span></span><span class="t">청정하계 시스템 안내</span><span class="m">2026.09</span></button><button class="card" data-g="hanam-3" data-i="0" aria-label="빛방울뜰 재설치 안내 크게 보기"><span class="ph"><img src="img/t/hanam_lightdrop.webp" width="560" height="700" alt="하남시 빛방울뜰 재설치 안내 카드뉴스 표지" loading="lazy" decoding="async"></span><span class="t">빛방울뜰 재설치 안내</span><span class="m">2026.08</span></button><button class="card" data-g="hanam-4" data-i="0" aria-label="물놀이장 인증샷 이벤트 크게 보기"><span class="ph"><img src="img/t/hanam_event8_1.webp" width="560" height="700" alt="하남시 물놀이장 인증샷 이벤트 카드뉴스 표지" loading="lazy" decoding="async"><span class="cnt">3장</span></span><span class="t">물놀이장 인증샷 이벤트</span><span class="m">2026.08</span></button><button class="card plus" data-g="hanam-x" data-i="0" aria-label="카드뉴스 2건 더 보기: 추석 연휴 종합안내 · 보호소 유기견 입양 홍보"><span class="ph pk"><span class="pl q2" aria-hidden="true"><img src="img/b/hanam_chuseok_2.webp" width="260" height="325" alt="" loading="lazy" decoding="async"></span><span class="pl q1" aria-hidden="true"><img src="img/b/hanam_adopt_1.webp" width="260" height="325" alt="" loading="lazy" decoding="async"></span><span class="pl q0"><img src="img/b/hanam_chuseok_1.webp" width="260" height="325" alt="" loading="lazy" decoding="async"><span class="pg"><span class="pi"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg></span><b>2건 더 보기</b></span></span></span><span class="t">카드뉴스 더 보기</span><span class="m">추석 연휴 종합안내 외 1건</span></button></div>
+    
+    <h4>월페이퍼 <span>2026 월간 배경화면 · PC·모바일</span></h4>
+    <div class="wall"><p class="winfo">하남이·방울이의 계절 일상을 담은 2026 월간 배경화면입니다. 매달 두 가지 테마를 PC와 모바일(iOS·안드로이드) 사이즈로 제작했습니다.</p><div class="stacks"><button class="stack" data-g="hanam-wa" data-i="6" aria-label="2026 상반기 배경화면 12종 크게 보기"><span class="sw"><span class="sk"><span class="ly l1" aria-hidden="true"><img src="img/t/wp_03b_ex.webp" width="480" height="480" alt="" loading="lazy" decoding="async"></span><span class="ly l2" aria-hidden="true"><img src="img/t/wp_06b_ex.webp" width="480" height="480" alt="" loading="lazy" decoding="async"></span><span class="ly l3" aria-hidden="true"><img src="img/t/wp_01b_ex.webp" width="480" height="480" alt="" loading="lazy" decoding="async"></span><span class="fr"><img src="img/wp_04_ex.webp" width="1000" height="1000" alt="2026 상반기 하남시 배경화면 적용 예시" loading="lazy" decoding="async"><span class="cnt">12종</span></span></span></span><span class="t">2026 상반기</span><span class="m">1–6월 · 배경화면 12종</span></button><button class="stack" data-g="hanam-wb" data-i="11" aria-label="2026 하반기 배경화면 12종 크게 보기"><span class="sw"><span class="sk"><span class="ly l1" aria-hidden="true"><img src="img/t/wp_08b_ex.webp" width="480" height="480" alt="" loading="lazy" decoding="async"></span><span class="ly l2" aria-hidden="true"><img src="img/t/wp_10b_ex.webp" width="480" height="480" alt="" loading="lazy" decoding="async"></span><span class="ly l3" aria-hidden="true"><img src="img/t/wp_07b_ex.webp" width="480" height="480" alt="" loading="lazy" decoding="async"></span><span class="fr"><img src="img/wp_12b_ex.webp" width="1000" height="1000" alt="2026 하반기 하남시 배경화면 적용 예시" loading="lazy" decoding="async"><span class="cnt">12종</span></span></span></span><span class="t">2026 하반기</span><span class="m">7–12월 · 배경화면 12종</span></button></div></div>
+    
+    <h4>사진 편집 <span>실사 사진 보정 · 인스타그램 피드</span></h4>
+    <div class="igr"><p class="winfo">하남의 명소를 담은 실사 사진을 보정·편집해 인스타그램 피드용 슬라이드로 구성했습니다.</p><div class="ig"><button class="igt" data-g="hanam-ph0" data-i="0" aria-label="메타세쿼이아길 사진 3장 크게 보기"><img src="img/t/hanam_metasequoia_1.webp" width="560" height="700" alt="하남시 메타세쿼이아길 사진 편집" loading="lazy" decoding="async"><span class=igc><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 3.5h10.5a2 2 0 0 1 2 2V16" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/><rect x="3.5" y="7.5" width="13" height="13" rx="2.2" fill="#fff" stroke="rgba(0,0,0,.25)" stroke-width=".8"/></svg></span><span class="igo"><b>메타세쿼이아길</b><span>2026.11 · 3장</span></span></button><button class="igt" data-g="hanam-ph1" data-i="0" aria-label="핑크뮬리 명소 사진 3장 크게 보기"><img src="img/t/hanam_pinkmuhly_1.webp" width="560" height="700" alt="하남시 핑크뮬리 명소 사진 편집" loading="lazy" decoding="async"><span class=igc><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 3.5h10.5a2 2 0 0 1 2 2V16" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/><rect x="3.5" y="7.5" width="13" height="13" rx="2.2" fill="#fff" stroke="rgba(0,0,0,.25)" stroke-width=".8"/></svg></span><span class="igo"><b>핑크뮬리 명소</b><span>2026.10 · 3장</span></span></button><button class="igt" data-g="hanam-ph2" data-i="0" aria-label="한강 자전거길 사진 3장 크게 보기"><img src="img/t/hanam_hangangbike_1.webp" width="560" height="700" alt="하남시 한강 자전거길 사진 편집" loading="lazy" decoding="async"><span class=igc><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 3.5h10.5a2 2 0 0 1 2 2V16" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/><rect x="3.5" y="7.5" width="13" height="13" rx="2.2" fill="#fff" stroke="rgba(0,0,0,.25)" stroke-width=".8"/></svg></span><span class="igo"><b>한강 자전거길</b><span>2026.09 · 3장</span></span></button><button class="igt" data-g="hanam-ph3" data-i="0" aria-label="유니온타워 야경 사진 3장 크게 보기"><img src="img/t/hanam_uniontower_1.webp" width="560" height="700" alt="하남시 유니온타워 야경 사진 편집" loading="lazy" decoding="async"><span class=igc><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 3.5h10.5a2 2 0 0 1 2 2V16" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/><rect x="3.5" y="7.5" width="13" height="13" rx="2.2" fill="#fff" stroke="rgba(0,0,0,.25)" stroke-width=".8"/></svg></span><span class="igo"><b>유니온타워 야경</b><span>2026.07 · 3장</span></span></button></div></div>
+    
+    <h4>시즌 스킨 <span>2026 블로그 스킨 · 계절별 세트</span></h4>
+    <div class="sea">
+      <div class="sea-top">
+        <div class="sea-tabs" role="group" aria-label="계절 선택"><button type="button" style="--c:#86c440" aria-current="true" aria-label="봄 스킨 보기"><i></i>봄</button><button type="button" style="--c:#1fb2d6" aria-current="false" aria-label="여름 스킨 보기"><i></i>여름</button><button type="button" style="--c:#ee7a2a" aria-current="false" aria-label="가을 스킨 보기"><i></i>가을</button><button type="button" style="--c:#8d9cf2" aria-current="false" aria-label="겨울 스킨 보기"><i></i>겨울</button></div>
+        <div class="sea-ctl"><span class="sea-n">01 / 04</span><button type="button" class="sea-prev" aria-label="이전 계절" disabled>←</button><button type="button" class="sea-next" aria-label="다음 계절">→</button></div>
+      </div>
+      <div class="sea-track" aria-label="계절별 블로그 스킨"><div class="ss s-spring on" style="--c:#86c440" role="group" aria-roledescription="slide" aria-label="봄 스킨 (1/4)"><div class="ssh"><b>Spring</b><span>봄 · 2026</span><i>메인 스킨 · 프로필 · 꼬리배너 · 하단 위젯</i></div><div class="bento"><button class="bm" data-g="hanam-sk-spring" data-i="0" aria-label="봄 스킨 메인 스킨 크게 보기"><img src="img/t/hskin_spring_main.webp" srcset="img/t/hskin_spring_main.webp 1000w, img/hskin_spring_main.webp 1600w" sizes="(max-width: 640px) 86vw, 840px" width="1000" height="419" alt="하남시 2026 봄 블로그 스킨 메인" loading="lazy" decoding="async" draggable="false"><em>메인 스킨</em></button><button class="bp" data-g="hanam-sk-spring" data-i="1" aria-label="봄 스킨 프로필 크게 보기"><img src="img/t/hskin_spring_profile.webp" width="420" height="420" alt="하남시 2026 봄 스킨 프로필" loading="lazy" decoding="async" draggable="false"><em>프로필</em></button><button class="bt" data-g="hanam-sk-spring" data-i="2" aria-label="봄 스킨 꼬리배너 크게 보기"><img src="img/t/hskin_spring_tail.webp" width="600" height="486" alt="하남시 2026 봄 스킨 꼬리배너" loading="lazy" decoding="async" draggable="false"><em>꼬리배너</em></button><button class="ba" data-g="hanam-sk-spring" data-i="3" aria-label="봄 스킨 하단 위젯 크게 보기"><img src="img/t/hskin_spring_w1.webp" width="170" height="352" alt="하남시 2026 봄 스킨 하단 위젯" loading="lazy" decoding="async" draggable="false"><em>하단 위젯</em></button><button class="bb" data-g="hanam-sk-spring" data-i="4" aria-label="봄 스킨 하단 위젯 크게 보기"><img src="img/t/hskin_spring_w2.webp" width="170" height="352" alt="하남시 2026 봄 스킨 하단 위젯" loading="lazy" decoding="async" draggable="false"><em>하단 위젯</em></button></div></div><div class="ss s-summer" style="--c:#1fb2d6" role="group" aria-roledescription="slide" aria-label="여름 스킨 (2/4)"><div class="ssh"><b>Summer</b><span>여름 · 2026</span><i>메인 스킨 · 프로필 · 꼬리배너 · 하단 위젯</i></div><div class="bento"><button class="bm" data-g="hanam-sk-summer" data-i="0" aria-label="여름 스킨 메인 스킨 크게 보기"><img src="img/t/hskin_summer_main.webp" srcset="img/t/hskin_summer_main.webp 1000w, img/hskin_summer_main.webp 1600w" sizes="(max-width: 640px) 86vw, 840px" width="1000" height="419" alt="하남시 2026 여름 블로그 스킨 메인" loading="lazy" decoding="async" draggable="false"><em>메인 스킨</em></button><button class="bp" data-g="hanam-sk-summer" data-i="1" aria-label="여름 스킨 프로필 크게 보기"><img src="img/t/hskin_summer_profile.webp" width="420" height="420" alt="하남시 2026 여름 스킨 프로필" loading="lazy" decoding="async" draggable="false"><em>프로필</em></button><button class="bt" data-g="hanam-sk-summer" data-i="2" aria-label="여름 스킨 꼬리배너 크게 보기"><img src="img/t/hskin_summer_tail.webp" width="600" height="486" alt="하남시 2026 여름 스킨 꼬리배너" loading="lazy" decoding="async" draggable="false"><em>꼬리배너</em></button><button class="ba" data-g="hanam-sk-summer" data-i="3" aria-label="여름 스킨 하단 위젯 크게 보기"><img src="img/t/hskin_summer_w1.webp" width="170" height="352" alt="하남시 2026 여름 스킨 하단 위젯" loading="lazy" decoding="async" draggable="false"><em>하단 위젯</em></button><button class="bb" data-g="hanam-sk-summer" data-i="4" aria-label="여름 스킨 하단 위젯 크게 보기"><img src="img/t/hskin_summer_w2.webp" width="170" height="352" alt="하남시 2026 여름 스킨 하단 위젯" loading="lazy" decoding="async" draggable="false"><em>하단 위젯</em></button></div></div><div class="ss s-autumn" style="--c:#ee7a2a" role="group" aria-roledescription="slide" aria-label="가을 스킨 (3/4)"><div class="ssh"><b>Autumn</b><span>가을 · 2026</span><i>메인 스킨 · 프로필 · 꼬리배너 · 하단 위젯</i></div><div class="bento"><button class="bm" data-g="hanam-sk-autumn" data-i="0" aria-label="가을 스킨 메인 스킨 크게 보기"><img src="img/t/hskin_autumn_main.webp" srcset="img/t/hskin_autumn_main.webp 1000w, img/hskin_autumn_main.webp 1600w" sizes="(max-width: 640px) 86vw, 840px" width="1000" height="419" alt="하남시 2026 가을 블로그 스킨 메인" loading="lazy" decoding="async" draggable="false"><em>메인 스킨</em></button><button class="bp" data-g="hanam-sk-autumn" data-i="1" aria-label="가을 스킨 프로필 크게 보기"><img src="img/t/hskin_autumn_profile.webp" width="420" height="420" alt="하남시 2026 가을 스킨 프로필" loading="lazy" decoding="async" draggable="false"><em>프로필</em></button><button class="bt" data-g="hanam-sk-autumn" data-i="2" aria-label="가을 스킨 꼬리배너 크게 보기"><img src="img/t/hskin_autumn_tail.webp" width="600" height="486" alt="하남시 2026 가을 스킨 꼬리배너" loading="lazy" decoding="async" draggable="false"><em>꼬리배너</em></button><button class="ba" data-g="hanam-sk-autumn" data-i="3" aria-label="가을 스킨 하단 위젯 크게 보기"><img src="img/t/hskin_autumn_w1.webp" width="170" height="352" alt="하남시 2026 가을 스킨 하단 위젯" loading="lazy" decoding="async" draggable="false"><em>하단 위젯</em></button><button class="bb" data-g="hanam-sk-autumn" data-i="4" aria-label="가을 스킨 하단 위젯 크게 보기"><img src="img/t/hskin_autumn_w2.webp" width="170" height="352" alt="하남시 2026 가을 스킨 하단 위젯" loading="lazy" decoding="async" draggable="false"><em>하단 위젯</em></button></div></div><div class="ss s-winter" style="--c:#8d9cf2" role="group" aria-roledescription="slide" aria-label="겨울 스킨 (4/4)"><div class="ssh"><b>Winter</b><span>겨울 · 2026</span><i>메인 스킨 · 프로필 · 꼬리배너 · 하단 위젯</i></div><div class="bento"><button class="bm" data-g="hanam-sk-winter" data-i="0" aria-label="겨울 스킨 메인 스킨 크게 보기"><img src="img/t/hskin_winter_main.webp" srcset="img/t/hskin_winter_main.webp 1000w, img/hskin_winter_main.webp 1600w" sizes="(max-width: 640px) 86vw, 840px" width="1000" height="419" alt="하남시 2026 겨울 블로그 스킨 메인" loading="lazy" decoding="async" draggable="false"><em>메인 스킨</em></button><button class="bp" data-g="hanam-sk-winter" data-i="1" aria-label="겨울 스킨 프로필 크게 보기"><img src="img/t/hskin_winter_profile.webp" width="420" height="420" alt="하남시 2026 겨울 스킨 프로필" loading="lazy" decoding="async" draggable="false"><em>프로필</em></button><button class="bt" data-g="hanam-sk-winter" data-i="2" aria-label="겨울 스킨 꼬리배너 크게 보기"><img src="img/t/hskin_winter_tail.webp" width="600" height="486" alt="하남시 2026 겨울 스킨 꼬리배너" loading="lazy" decoding="async" draggable="false"><em>꼬리배너</em></button><button class="ba" data-g="hanam-sk-winter" data-i="3" aria-label="겨울 스킨 하단 위젯 크게 보기"><img src="img/t/hskin_winter_w1.webp" width="170" height="352" alt="하남시 2026 겨울 스킨 하단 위젯" loading="lazy" decoding="async" draggable="false"><em>하단 위젯</em></button><button class="bb" data-g="hanam-sk-winter" data-i="4" aria-label="겨울 스킨 하단 위젯 크게 보기"><img src="img/t/hskin_winter_w2.webp" width="170" height="352" alt="하남시 2026 겨울 스킨 하단 위젯" loading="lazy" decoding="async" draggable="false"><em>하단 위젯</em></button></div></div></div>
+    </div>
+  </article>
+  <article class="client" id="namyangju">
+    <div class="ch">
+      <div><h3>남양주시</h3><p class="en">Namyangju City</p></div>
+      <div><p class="period">2025</p><p class="desc">남양주시 공식 SNS의 카드뉴스와 정약용 캐릭터 콘텐츠, 계절별 블로그·페이스북 스킨을 제작했습니다. 명소 소개부터 트렌드형 콘텐츠까지 주제에 맞춰 톤을 바꿔 풀어냈습니다.</p><ul class="tags"><li>카드뉴스</li><li>캐릭터 콘텐츠</li><li>릴스</li><li>시즌 스킨</li></ul></div>
+    </div>
+    <div class="feat"><button class="fimg" data-g="namyangju-f" data-i="0" aria-label="가을 단풍 맛집 1번째 이미지 크게 보기"><img src="img/t/nyj_autumn_1.webp" width="560" height="560" alt="남양주시 가을 단풍 맛집 카드뉴스 1" loading="lazy" decoding="async"></button><button class="fimg" data-g="namyangju-f" data-i="1" aria-label="가을 단풍 맛집 2번째 이미지 크게 보기"><img src="img/t/nyj_autumn_2.webp" width="560" height="560" alt="남양주시 가을 단풍 맛집 카드뉴스 2" loading="lazy" decoding="async"></button><button class="fimg" data-g="namyangju-f" data-i="2" aria-label="가을 단풍 맛집 3번째 이미지 크게 보기"><img src="img/t/nyj_autumn_3.webp" width="560" height="560" alt="남양주시 가을 단풍 맛집 카드뉴스 3" loading="lazy" decoding="async"></button></div>
+    <p class="fcap"><b>가을 단풍 맛집</b><span>가을 명소 카드뉴스 · 2025.09</span></p>
+    <h4>카드뉴스</h4><div class="mas"><button class="card" data-g="namyangju-0" data-i="0" aria-label="야경이 예쁜 남양주 크게 보기"><span class="ph"><img src="img/t/nyj_night_1.webp" width="560" height="560" alt="남양주시 야경이 예쁜 남양주 카드뉴스 표지" loading="lazy" decoding="async"><span class="cnt">3장</span></span><span class="t">야경이 예쁜 남양주</span><span class="m">2025.05</span></button><button class="card" data-g="namyangju-1" data-i="0" aria-label="정약용 원컷 · 정월대보름 크게 보기"><span class="ph"><img src="img/t/nyj_jyy_daeboreum.webp" width="560" height="700" alt="남양주시 정약용 원컷 · 정월대보름 카드뉴스 표지" loading="lazy" decoding="async"></span><span class="t">정약용 원컷 · 정월대보름</span><span class="m">캐릭터 콘텐츠 · 2025.02</span></button><button class="card" data-g="namyangju-2" data-i="0" aria-label="남양주 계곡 크게 보기"><span class="ph"><img src="img/t/nyj_valley_1.webp" width="560" height="560" alt="남양주시 남양주 계곡 카드뉴스 표지" loading="lazy" decoding="async"><span class="cnt">2장</span></span><span class="t">남양주 계곡</span><span class="m">2025.06</span></button><button class="card" data-g="namyangju-3" data-i="0" aria-label="2025 트렌드 키워드 2탄 크게 보기"><span class="ph"><img src="img/t/nyj_trend_1.webp" width="560" height="560" alt="남양주시 2025 트렌드 키워드 2탄 카드뉴스 표지" loading="lazy" decoding="async"></span><span class="t">2025 트렌드 키워드 2탄</span><span class="m">2025.01</span></button><button class="card" data-g="namyangju-4" data-i="0" aria-label="첫눈 명소 남양주 크게 보기"><span class="ph"><img src="img/t/nyj_firstsnow_1.webp" width="560" height="560" alt="남양주시 첫눈 명소 남양주 카드뉴스 표지" loading="lazy" decoding="async"></span><span class="t">첫눈 명소 남양주</span><span class="m">2025.11</span></button><button class="card" data-g="namyangju-5" data-i="0" aria-label="크리스마스 실내 명소 크게 보기"><span class="ph"><img src="img/t/nyj_xmas_1.webp" width="560" height="700" alt="남양주시 크리스마스 실내 명소 카드뉴스 표지" loading="lazy" decoding="async"></span><span class="t">크리스마스 실내 명소</span><span class="m">2025.12</span></button><button class="card" data-g="namyangju-6" data-i="0" aria-label="힐링 숲 명소 크게 보기"><span class="ph"><img src="img/t/nyj_forest_1.webp" width="560" height="560" alt="남양주시 힐링 숲 명소 카드뉴스 표지" loading="lazy" decoding="async"></span><span class="t">힐링 숲 명소</span><span class="m">2025.04</span></button><button class="card" data-g="namyangju-7" data-i="0" aria-label="남양주 사찰 여행 크게 보기"><span class="ph"><img src="img/t/nyj_temple_1.webp" width="560" height="560" alt="남양주시 남양주 사찰 여행 카드뉴스 표지" loading="lazy" decoding="async"></span><span class="t">남양주 사찰 여행</span><span class="m">2025.04</span></button><button class="card" data-g="namyangju-8" data-i="0" aria-label="가을 드라이브 명소 크게 보기"><span class="ph"><img src="img/t/nyj_drive_1.webp" width="560" height="560" alt="남양주시 가을 드라이브 명소 카드뉴스 표지" loading="lazy" decoding="async"></span><span class="t">가을 드라이브 명소</span><span class="m">2025.09</span></button></div>
+    
+    
+    
+    <h4>시즌 스킨 <span>블로그 · SNS 채널 스킨</span></h4>
+    <div class="skins"><button class="card skin" data-g="namyangju-skin" data-i="0" aria-label="봄 스킨 크게 보기"><span class="ph"><img src="img/t/skin_nyj_spring.webp" width="820" height="410" alt="남양주시 2025 봄 블로그 스킨" loading="lazy" decoding="async"></span><span class="t">봄</span><span class="m">2025 블로그 스킨</span></button><button class="card skin" data-g="namyangju-skin" data-i="1" aria-label="여름 스킨 크게 보기"><span class="ph"><img src="img/t/skin_nyj_summer.webp" width="820" height="410" alt="남양주시 2025 여름 블로그 스킨" loading="lazy" decoding="async"></span><span class="t">여름</span><span class="m">2025 블로그 스킨</span></button><button class="card skin" data-g="namyangju-skin" data-i="2" aria-label="가을 스킨 크게 보기"><span class="ph"><img src="img/t/skin_nyj_autumn.webp" width="820" height="410" alt="남양주시 2025 가을 블로그 스킨" loading="lazy" decoding="async"></span><span class="t">가을</span><span class="m">2025 블로그 스킨</span></button><button class="card skin" data-g="namyangju-skin" data-i="3" aria-label="겨울 스킨 크게 보기"><span class="ph"><img src="img/t/skin_nyj_winter.webp" width="820" height="359" alt="남양주시 2025 겨울 블로그 스킨" loading="lazy" decoding="async"></span><span class="t">겨울</span><span class="m">2025 블로그 스킨</span></button></div>
+  </article>
+  <article class="client" id="incheon">
+    <div class="ch">
+      <div><h3>인천광역시의회</h3><p class="en">Incheon Metropolitan Council</p></div>
+      <div><p class="period">2025</p><p class="desc">인천광역시의회 SNS의 카드뉴스와 의정 소식 콘텐츠, 계절별 블로그·유튜브·페이스북 스킨을 제작했습니다. 딱딱해지기 쉬운 의정 정보는 일러스트로, 지역 명소는 사진 중심으로 풀었습니다.</p><ul class="tags"><li>카드뉴스</li><li>의정 소식</li><li>릴스</li><li>시즌 스킨</li></ul></div>
+    </div>
+    <div class="feat"><button class="fimg" data-g="incheon-f" data-i="0" aria-label="인천 겨울 명소 1번째 이미지 크게 보기"><img src="img/t/icc_winter_1.webp" width="560" height="700" alt="인천광역시의회 인천 겨울 명소 카드뉴스 1" loading="lazy" decoding="async"></button><button class="fimg" data-g="incheon-f" data-i="1" aria-label="인천 겨울 명소 2번째 이미지 크게 보기"><img src="img/t/icc_winter_2.webp" width="560" height="700" alt="인천광역시의회 인천 겨울 명소 카드뉴스 2" loading="lazy" decoding="async"></button><button class="fimg" data-g="incheon-f" data-i="2" aria-label="인천 겨울 명소 3번째 이미지 크게 보기"><img src="img/t/icc_winter_3.webp" width="560" height="700" alt="인천광역시의회 인천 겨울 명소 카드뉴스 3" loading="lazy" decoding="async"></button></div>
+    <p class="fcap"><b>인천 겨울 명소</b><span>겨울 명소 카드뉴스 · 2025.11</span></p>
+    <h4>카드뉴스</h4><div class="mas"><button class="card" data-g="incheon-0" data-i="0" aria-label="인천 단풍 명소 크게 보기"><span class="ph"><img src="img/t/icc_autumn_1.webp" width="560" height="700" alt="인천광역시의회 인천 단풍 명소 카드뉴스 표지" loading="lazy" decoding="async"><span class="cnt">3장</span></span><span class="t">인천 단풍 명소</span><span class="m">2025.10</span></button><button class="card" data-g="incheon-1" data-i="0" aria-label="메리 크리스마스 크게 보기"><span class="ph"><img src="img/t/icc_xmas.webp" width="560" height="700" alt="인천광역시의회 메리 크리스마스 카드뉴스 표지" loading="lazy" decoding="async"></span><span class="t">메리 크리스마스</span><span class="m">시즌 인사 · 2025.12</span></button><button class="card" data-g="incheon-2" data-i="0" aria-label="인천 해수욕장 추천 크게 보기"><span class="ph"><img src="img/t/icc_beach_1.webp" width="560" height="700" alt="인천광역시의회 인천 해수욕장 추천 카드뉴스 표지" loading="lazy" decoding="async"></span><span class="t">인천 해수욕장 추천</span><span class="m">2025.07</span></button><button class="card" data-g="incheon-3" data-i="0" aria-label="광복절 크게 보기"><span class="ph"><img src="img/t/icc_liberation.webp" width="560" height="700" alt="인천광역시의회 광복절 카드뉴스 표지" loading="lazy" decoding="async"></span><span class="t">광복절</span><span class="m">기념일 · 2025.08</span></button><button class="card" data-g="incheon-4" data-i="0" aria-label="이국적 풍경 명소 크게 보기"><span class="ph"><img src="img/t/icc_exotic_1.webp" width="560" height="700" alt="인천광역시의회 이국적 풍경 명소 카드뉴스 표지" loading="lazy" decoding="async"></span><span class="t">이국적 풍경 명소</span><span class="m">2025.08</span></button><button class="card" data-g="incheon-5" data-i="0" aria-label="제303회 임시회 의사일정 크게 보기"><span class="ph"><img src="img/t/icc_session303.webp" width="560" height="701" alt="인천광역시의회 제303회 임시회 의사일정 카드뉴스 표지" loading="lazy" decoding="async"></span><span class="t">제303회 임시회 의사일정</span><span class="m">의정 소식 · 2025.08</span></button><button class="card" data-g="incheon-6" data-i="0" aria-label="러닝 코스 추천 크게 보기"><span class="ph"><img src="img/t/icc_running_1.webp" width="560" height="700" alt="인천광역시의회 러닝 코스 추천 카드뉴스 표지" loading="lazy" decoding="async"></span><span class="t">러닝 코스 추천</span><span class="m">2025.08</span></button><button class="card" data-g="incheon-7" data-i="0" aria-label="인천 산책하기 좋은 곳 크게 보기"><span class="ph"><img src="img/t/icc_walk_1.webp" width="560" height="700" alt="인천광역시의회 인천 산책하기 좋은 곳 카드뉴스 표지" loading="lazy" decoding="async"></span><span class="t">인천 산책하기 좋은 곳</span><span class="m">2025.10</span></button><button class="card" data-g="incheon-8" data-i="0" aria-label="새해 인사 크게 보기"><span class="ph"><img src="img/t/icc_newyear.webp" width="560" height="700" alt="인천광역시의회 새해 인사 카드뉴스 표지" loading="lazy" decoding="async"></span><span class="t">새해 인사</span><span class="m">시즌 인사 · 2025.12</span></button></div>
+    
+    
+    
+    <h4>시즌 스킨 <span>블로그 · SNS 채널 스킨</span></h4>
+    <div class="skins"><button class="card skin" data-g="incheon-skin" data-i="0" aria-label="봄 스킨 크게 보기"><span class="ph"><img src="img/t/skin_icc_spring.webp" width="820" height="350" alt="인천광역시의회 2025 봄 블로그 스킨" loading="lazy" decoding="async"></span><span class="t">봄</span><span class="m">2025 블로그 스킨</span></button><button class="card skin" data-g="incheon-skin" data-i="1" aria-label="여름 스킨 크게 보기"><span class="ph"><img src="img/t/skin_icc_summer.webp" width="820" height="350" alt="인천광역시의회 2025 여름 블로그 스킨" loading="lazy" decoding="async"></span><span class="t">여름</span><span class="m">2025 블로그 스킨</span></button><button class="card skin" data-g="incheon-skin" data-i="2" aria-label="가을 스킨 크게 보기"><span class="ph"><img src="img/t/skin_icc_autumn.webp" width="820" height="350" alt="인천광역시의회 2025 가을 블로그 스킨" loading="lazy" decoding="async"></span><span class="t">가을</span><span class="m">2025 블로그 스킨</span></button><button class="card skin" data-g="incheon-skin" data-i="3" aria-label="겨울 스킨 크게 보기"><span class="ph"><img src="img/t/skin_icc_winter.webp" width="820" height="350" alt="인천광역시의회 2025 겨울 블로그 스킨" loading="lazy" decoding="async"></span><span class="t">겨울</span><span class="m">2025 블로그 스킨</span></button></div>
+  </article>
+  </div>
+</section>
+<section class="band tint" id="reels">
+  <div class="wrap">
+    <div class="sh"><h2>reels &amp; shorts</h2><p>기획·편집한 릴스 · 누르면 소리와 함께 재생돼요</p></div>
+    <div class="vids"><button class="vid" data-g="reels-v" data-i="0" aria-label="2026 신년운세 릴스 재생"><span class="ph"><img src="img/t/reel_r01.webp" width="420" height="747" alt="2026 신년운세 릴스 화면" loading="lazy" decoding="async"><span class="play"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="dur">0:30</span></span><span class="t">2026 신년운세</span><span class="m">하남시 · 2026.01</span></button><button class="vid" data-g="reels-v" data-i="1" aria-label="하남이 옷 입히기 릴스 재생"><span class="ph"><img src="img/t/reel_r02.webp" width="420" height="747" alt="하남이 옷 입히기 릴스 화면" loading="lazy" decoding="async"><span class="play"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="dur">0:45</span></span><span class="t">하남이 옷 입히기</span><span class="m">하남시 · 2026.02</span></button><button class="vid" data-g="reels-v" data-i="2" aria-label="식목일 릴스 재생"><span class="ph"><img src="img/t/hanam_reel_arborday.webp" width="420" height="747" alt="식목일 릴스 화면" loading="lazy" decoding="async"><em>AI</em><span class="play"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="dur">0:19</span></span><span class="t">식목일</span><span class="m">하남시 · 2026.04</span></button><button class="vid" data-g="reels-v" data-i="3" aria-label="광복절 릴스 재생"><span class="ph"><img src="img/t/reel_r04.webp" width="420" height="747" alt="광복절 릴스 화면" loading="lazy" decoding="async"><em>AI</em><span class="play"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="dur">0:15</span></span><span class="t">광복절</span><span class="m">하남시 · 2026.08</span></button><button class="vid" data-g="reels-v" data-i="4" aria-label="추석 릴스 재생"><span class="ph"><img src="img/t/reel_r05.webp" width="420" height="747" alt="추석 릴스 화면" loading="lazy" decoding="async"><em>AI</em><span class="play"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="dur">0:25</span></span><span class="t">추석</span><span class="m">하남시 · 2026.09</span></button><button class="vid" data-g="reels-v" data-i="5" aria-label="정약용 · 민생회복 소비쿠폰 릴스 재생"><span class="ph"><img src="img/t/reel_r06.webp" width="420" height="747" alt="정약용 · 민생회복 소비쿠폰 릴스 화면" loading="lazy" decoding="async"><span class="play"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="dur">0:47</span></span><span class="t">정약용 · 민생회복 소비쿠폰</span><span class="m">남양주시 · 2025.07</span></button><button class="vid" data-g="reels-v" data-i="6" aria-label="정약용 · 다산정약용문화제 릴스 재생"><span class="ph"><img src="img/t/reel_r07.webp" width="420" height="747" alt="정약용 · 다산정약용문화제 릴스 화면" loading="lazy" decoding="async"><span class="play"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="dur">0:15</span></span><span class="t">정약용 · 다산정약용문화제</span><span class="m">남양주시 · 2025.09</span></button><button class="vid" data-g="reels-v" data-i="7" aria-label="정약용 · 전동 킥보드 주차 금지 릴스 재생"><span class="ph"><img src="img/t/reel_r08.webp" width="420" height="747" alt="정약용 · 전동 킥보드 주차 금지 릴스 화면" loading="lazy" decoding="async"><span class="play"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="dur">0:59</span></span><span class="t">정약용 · 전동 킥보드 주차 금지</span><span class="m">남양주시 · 2025.11</span></button></div>
+    <h3 class="rh">릴스 표지 디자인 <span>하남시 '담다디'(담당자가 다 알려드리는 더 유익한 정보) 시리즈</span></h3>
+    <div class="reels"><button class="reel" data-g="covers" data-i="0" aria-label="담다디 12탄 표지 크게 보기"><span class="ph"><img src="img/t/hanam_reel_damdadi12.webp" width="420" height="747" alt="담다디 12탄 릴스 표지" loading="lazy" decoding="async"></span><span class="t">담다디 12탄</span><span class="m">2025.12</span></button><button class="reel" data-g="covers" data-i="1" aria-label="담다디 13탄 표지 크게 보기"><span class="ph"><img src="img/t/hanam_reel_damdadi13.webp" width="420" height="747" alt="담다디 13탄 릴스 표지" loading="lazy" decoding="async"></span><span class="t">담다디 13탄</span><span class="m">2026.01</span></button><button class="reel" data-g="covers" data-i="2" aria-label="담다디 16탄 표지 크게 보기"><span class="ph"><img src="img/t/hanam_reel_damdadi16.webp" width="420" height="747" alt="담다디 16탄 릴스 표지" loading="lazy" decoding="async"></span><span class="t">담다디 16탄</span><span class="m">2026.04</span></button><button class="reel" data-g="covers" data-i="3" aria-label="담다디 17탄 표지 크게 보기"><span class="ph"><img src="img/t/hanam_reel_damdadi17.webp" width="420" height="747" alt="담다디 17탄 릴스 표지" loading="lazy" decoding="async"></span><span class="t">담다디 17탄</span><span class="m">2026.05</span></button><button class="reel" data-g="covers" data-i="4" aria-label="담다디 18탄 표지 크게 보기"><span class="ph"><img src="img/t/hanam_reel_damdadi18.webp" width="420" height="747" alt="담다디 18탄 릴스 표지" loading="lazy" decoding="async"></span><span class="t">담다디 18탄</span><span class="m">2026.06</span></button></div>
+    <p class="rnote">이 밖에 제작한 릴스</p>
+    <div class="rlists"><div class="rl"><h4>하남시 <span>2026</span></h4><p>삼일절 · 어버이날 · 현충일 AI · 제헌절 AI · 한글날 AI · 수능 응원 AI</p></div><div class="rl"><h4>남양주시 <span>2025</span></h4><p>정약용 · 어린이비전센터 눈썰매장 개장</p></div><div class="rl"><h4>인천광역시의회 <span>2025</span></h4><p>시정질문 1·2·3일차</p></div></div>
+  </div>
+</section>
+<section class="band" id="others">
+  <div class="wrap">
+    <div class="sh"><h2>other works</h2><p>이런 작업도 함께 했어요</p></div>
+    <div class="oth">
+      <article class="ocard">
+        <header><h3>화성도시공사</h3><p class="period">2026</p><p class="m">오토캠핑장 다회용기 무료 대여 카드뉴스</p></header>
+        <div class="opics"><button data-g="o-hwaseong" data-i="0" aria-label="화성도시공사 이미지 크게 보기"><img src="img/t/hwaseong_cup_1.webp" width="560" height="700" alt="화성도시공사 작업 이미지" loading="lazy" decoding="async"></button><button data-g="o-hwaseong" data-i="1" aria-label="화성도시공사 이미지 크게 보기"><img src="img/t/hwaseong_cup_2.webp" width="560" height="700" alt="화성도시공사 작업 이미지" loading="lazy" decoding="async"></button></div>
+      </article>
+      <article class="ocard">
+        <header><h3>수원도시공사</h3><p class="period">2026</p><p class="m">영상 크리에이터 · SNS 서포터즈 합격자 발표</p></header>
+        <div class="opics"><button data-g="o-suwon" data-i="0" aria-label="수원도시공사 이미지 크게 보기"><img src="img/t/suwon_creator.webp" width="560" height="700" alt="수원도시공사 작업 이미지" loading="lazy" decoding="async"></button><button data-g="o-suwon" data-i="1" aria-label="수원도시공사 이미지 크게 보기"><img src="img/t/suwon_supporters.webp" width="560" height="700" alt="수원도시공사 작업 이미지" loading="lazy" decoding="async"></button></div>
+      </article>
+      <article class="ocard">
+        <header><h3>김포시 브랜드검색</h3><p class="period">2026</p><p class="m">모바일 와이드 썸네일 · PC 메인 이미지</p></header>
+        <div class="opics wide"><button data-g="o-gimpo" data-i="0" aria-label="김포시 브랜드검색 이미지 크게 보기"><img src="img/t/gimpo_wide_festival.webp" width="900" height="337" alt="김포시 브랜드검색 작업 이미지" loading="lazy" decoding="async"></button><button data-g="o-gimpo" data-i="2" aria-label="김포시 브랜드검색 이미지 크게 보기"><img src="img/t/gimpo_pcmain.webp" width="472" height="472" alt="김포시 브랜드검색 작업 이미지" loading="lazy" decoding="async"></button></div>
+      </article>
+      <article class="ocard">
+        <header><h3>인천 남동구</h3><p class="period">2024.10 — 2024.12</p><p class="m">인천시청 트리숲 · 간석2동 마을벽화</p></header>
+        <div class="opics"><button data-g="o-namdong" data-i="0" aria-label="인천 남동구 이미지 크게 보기"><img src="img/t/namdong_tree_1.webp" width="560" height="560" alt="인천 남동구 작업 이미지" loading="lazy" decoding="async"></button><button data-g="o-namdong" data-i="1" aria-label="인천 남동구 이미지 크게 보기"><img src="img/t/namdong_mural_1.webp" width="560" height="560" alt="인천 남동구 작업 이미지" loading="lazy" decoding="async"></button></div>
+      </article>
+    </div>
+  </div>
+</section>
+<section class="band soft" id="about">
+  <div class="wrap about">
+    <div class="me">
+      <h2>about</h2>
+      <p class="name">오슬기 <span>Oh Seul Gi</span></p>
+      <p class="role">SNS 콘텐츠 디자이너 · 이미지 &amp; 영상</p>
+      <p>이미지와 영상을 함께 다루는 SNS 콘텐츠 디자이너입니다. 지자체·공공기관 공식 채널의 카드뉴스, 릴스, 계절별 채널 스킨을 꾸준히 만들어 왔습니다.</p>
+      <p>하나의 주제를 피드 이미지와 숏폼 영상으로 함께 풀어내고, 플랫폼마다 다른 비율과 호흡에 맞춰 완성합니다.</p>
+    </div>
+    <div class="info">
+      <div class="row"><h3>경력</h3><div><p class="co"><b>화온미디어</b> <span>(前 플랜온)</span></p><p class="period">2024.10 — 재직 중 (2027.01 퇴사 예정)</p><p class="m">공공기관 SNS 콘텐츠 디자인 · 카드뉴스 · 릴스 · 채널 스킨</p></div></div>
+      <div class="row"><h3>담당 클라이언트</h3><ul class="cl"><li><b>하남시</b><span class="p">2025.12 — 2026.12</span><span class="w">카드뉴스 · 릴스 · 시즌 스킨</span></li><li><b>남양주시</b><span class="p">2025</span><span class="w">카드뉴스 · 릴스 · 시즌 스킨</span></li><li><b>인천광역시의회</b><span class="p">2025</span><span class="w">카드뉴스 · 릴스 · 시즌 스킨</span></li><li><b>수원도시공사</b><span class="p">2026</span><span class="w">카드뉴스</span></li><li><b>김포시</b><span class="p">2026</span><span class="w">브랜드검색 이미지</span></li><li><b>화성도시공사</b><span class="p">2026</span><span class="w">카드뉴스</span></li><li><b>인천 남동구</b><span class="p">2024.10 — 2024.12</span><span class="w">카드뉴스</span></li></ul></div>
+      <div class="row"><h3>강점</h3><ul class="chips"><li>원소스 멀티유즈</li><li>플랫폼별 포맷 최적화</li><li>캐릭터 IP 활용</li><li>생성형 AI 영상</li><li>시즌 스킨 디자인</li><li>정보 디자인</li></ul></div>
+      <div class="row"><h3>툴</h3><ul class="chips"><li>Photoshop</li><li>Illustrator</li><li>Premiere Pro</li><li>생성형 AI 툴</li></ul></div>
+    </div>
+  </div>
+</section>
+<section class="ctb" id="contact">
+  <div class="flow" aria-hidden="true"><div class="fc f0"><img src="img/t/hanam_alley_1.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><img src="img/t/icc_winter_1.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><img src="img/t/reel_r05.webp" alt="" width="420" height="747" loading="lazy" decoding="async"><img src="img/t/nyj_autumn_1.webp" alt="" width="560" height="560" loading="lazy" decoding="async"><img src="img/t/hanam_alley_1.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><img src="img/t/icc_winter_1.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><img src="img/t/reel_r05.webp" alt="" width="420" height="747" loading="lazy" decoding="async"><img src="img/t/nyj_autumn_1.webp" alt="" width="560" height="560" loading="lazy" decoding="async"></div><div class="fc f1"><img src="img/t/hanam_walkon_1.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><img src="img/t/wp_08b_ex.webp" alt="" width="480" height="480" loading="lazy" decoding="async"><img src="img/t/icc_xmas.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><img src="img/t/hanam_reel_damdadi17.webp" alt="" width="420" height="747" loading="lazy" decoding="async"><img src="img/t/hanam_walkon_1.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><img src="img/t/wp_08b_ex.webp" alt="" width="480" height="480" loading="lazy" decoding="async"><img src="img/t/icc_xmas.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><img src="img/t/hanam_reel_damdadi17.webp" alt="" width="420" height="747" loading="lazy" decoding="async"></div><div class="fc f2"><img src="img/t/hanam_event8_1.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><img src="img/t/nyj_night_3.webp" alt="" width="560" height="560" loading="lazy" decoding="async"><img src="img/t/hskin_winter_profile.webp" alt="" width="420" height="420" loading="lazy" decoding="async"><img src="img/t/icc_exotic_1.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><img src="img/t/hanam_event8_1.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><img src="img/t/nyj_night_3.webp" alt="" width="560" height="560" loading="lazy" decoding="async"><img src="img/t/hskin_winter_profile.webp" alt="" width="420" height="420" loading="lazy" decoding="async"><img src="img/t/icc_exotic_1.webp" alt="" width="560" height="700" loading="lazy" decoding="async"></div><div class="fc f3"><img src="img/t/hanam_petfest_1.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><img src="img/t/reel_r02.webp" alt="" width="420" height="747" loading="lazy" decoding="async"><img src="img/t/icc_autumn_2.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><img src="img/t/wp_04_ex.webp" alt="" width="480" height="480" loading="lazy" decoding="async"><img src="img/t/hanam_petfest_1.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><img src="img/t/reel_r02.webp" alt="" width="420" height="747" loading="lazy" decoding="async"><img src="img/t/icc_autumn_2.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><img src="img/t/wp_04_ex.webp" alt="" width="480" height="480" loading="lazy" decoding="async"></div><div class="fc f4"><img src="img/t/hanam_valley_1.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><img src="img/t/nyj_jyy_daeboreum.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><img src="img/t/hanam_chuseok_1.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><img src="img/t/icc_beach_1.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><img src="img/t/hanam_valley_1.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><img src="img/t/nyj_jyy_daeboreum.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><img src="img/t/hanam_chuseok_1.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><img src="img/t/icc_beach_1.webp" alt="" width="560" height="700" loading="lazy" decoding="async"></div><div class="fc f5"><img src="img/t/hanam_lightdrop.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><img src="img/t/wp_10b_ex.webp" alt="" width="480" height="480" loading="lazy" decoding="async"><img src="img/t/nyj_firstsnow_1.webp" alt="" width="560" height="560" loading="lazy" decoding="async"><img src="img/t/hanam_metasequoia_1.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><img src="img/t/hanam_lightdrop.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><img src="img/t/wp_10b_ex.webp" alt="" width="480" height="480" loading="lazy" decoding="async"><img src="img/t/nyj_firstsnow_1.webp" alt="" width="560" height="560" loading="lazy" decoding="async"><img src="img/t/hanam_metasequoia_1.webp" alt="" width="560" height="700" loading="lazy" decoding="async"></div><div class="fc f6"><img src="img/t/hanam_shortform_1.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><img src="img/t/icc_running_1.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><img src="img/t/hskin_summer_profile.webp" alt="" width="420" height="420" loading="lazy" decoding="async"><img src="img/t/hanam_reel_damdadi13.webp" alt="" width="420" height="747" loading="lazy" decoding="async"><img src="img/t/hanam_shortform_1.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><img src="img/t/icc_running_1.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><img src="img/t/hskin_summer_profile.webp" alt="" width="420" height="420" loading="lazy" decoding="async"><img src="img/t/hanam_reel_damdadi13.webp" alt="" width="420" height="747" loading="lazy" decoding="async"></div></div>
+  <div class="band ct-in">
+    <div class="wrap">
+      <div class="sh"><h2>contact</h2><p>포트폴리오를 봐 주셔서 감사합니다</p></div>
+      <div class="ct">
+        <div class="crow"><span class="k">Email</span><a class="big" href="mailto:hygsg@naver.com">hygsg@naver.com</a><button class="copy" data-copy="hygsg@naver.com">복사</button></div>
+        <div class="crow"><span class="k">Name</span><span class="big sm">오슬기 · Oh Seul Gi</span></div>
+      </div>
+    </div>
+  </div>
+  <footer class="foot">
+    <div class="wrap"><p>© 2026 Oh Seul Gi</p><p>소개된 작업물은 화온미디어(前 플랜온) 재직 중 제작한 결과물로, 포트폴리오 열람 목적으로만 게시합니다.</p></div>
+  </footer>
+</section>
+</main>
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="작업 크게 보기">
+  <div class="lb-top"><p class="lb-title"></p><button class="lb-x" aria-label="닫기">✕</button></div>
+  <div class="lb-track"></div>
+  <div class="lb-nav"><button class="lb-prev" aria-label="이전 이미지">←</button><span class="lb-count"></span><button class="lb-next" aria-label="다음 이미지">→</button></div>
+</div>
+<script type="application/json" id="data">{"hanam-0": {"t": "하남시 · 워크온 걷기 챌린지", "p": [{"n": "hanam_walkon_1", "w": 1000, "h": 1250}, {"n": "hanam_walkon_2", "w": 1000, "h": 1250}]}, "hanam-1": {"t": "하남시 · 반려동물 문화축제 안내", "p": [{"n": "hanam_petfest_1", "w": 1000, "h": 1250}, {"n": "hanam_petfest_2", "w": 1000, "h": 1250}]}, "hanam-2": {"t": "하남시 · 청정하계 시스템 안내", "p": [{"n": "hanam_valley_1", "w": 1000, "h": 1250}, {"n": "hanam_valley_2", "w": 1000, "h": 1250}]}, "hanam-3": {"t": "하남시 · 빛방울뜰 재설치 안내", "p": [{"n": "hanam_lightdrop", "w": 1000, "h": 1250}]}, "hanam-4": {"t": "하남시 · 물놀이장 인증샷 이벤트", "p": [{"n": "hanam_event8_1", "w": 1000, "h": 1250}, {"n": "hanam_event8_2", "w": 1000, "h": 1250}, {"n": "hanam_event8_3", "w": 1000, "h": 1250}]}, "hanam-x": {"t": "하남시 · 카드뉴스 더 보기", "p": [{"n": "hanam_chuseok_1", "w": 1000, "h": 1250, "c": "추석 연휴 종합안내 · 2026.09 (1/3)"}, {"n": "hanam_chuseok_2", "w": 1000, "h": 1250, "c": "추석 연휴 종합안내 · 2026.09 (2/3)"}, {"n": "hanam_chuseok_3", "w": 1000, "h": 1250, "c": "추석 연휴 종합안내 · 2026.09 (3/3)"}, {"n": "hanam_adopt_1", "w": 1000, "h": 1250, "c": "보호소 유기견 입양 홍보 · 2026.07 (1/2)"}, {"n": "hanam_adopt_2", "w": 1000, "h": 1250, "c": "보호소 유기견 입양 홍보 · 2026.07 (2/2)"}]}, "hanam-l0": {"t": "하남시 · 골목형상점가", "p": [{"n": "hanam_alley_1", "w": 1000, "h": 1250}, {"n": "hanam_alley_2", "w": 1000, "h": 1250}, {"n": "hanam_alley_3", "w": 1000, "h": 1250}]}, "hanam-l1": {"t": "하남시 · 하남 30초 프로젝트 · 숏폼 영상 공모전", "p": [{"n": "hanam_shortform_1", "w": 1000, "h": 1250}, {"n": "hanam_shortform_2", "w": 1000, "h": 1250}]}, "hanam-l2": {"t": "하남시 · 국내 자매도시 할인혜택 안내", "p": [{"n": "hanam_sister", "w": 1000, "h": 1250}]}, "hanam-l3": {"t": "하남시 · 물놀이 안전수칙", "p": [{"n": "hanam_watersafety", "w": 1000, "h": 1250}]}, "hanam-wa": {"t": "하남시 · 2026 상반기 배경화면", "p": [{"n": "wp_01b_ex", "w": 1000, "h": 1000, "c": "2026 1월 · 새해인사"}, {"n": "wp_01_ex", "w": 1000, "h": 1000, "c": "2026 1월 · 떡국"}, {"n": "wp_02b_ex", "w": 1000, "h": 1000, "c": "2026 2월 · 설날 연날리기"}, {"n": "wp_02_ex", "w": 1000, "h": 1000, "c": "2026 2월 · 따뜻한 실내 귤 까먹기"}, {"n": "wp_03_ex", "w": 1000, "h": 1000, "c": "2026 3월 · 경칩"}, {"n": "wp_03b_ex", "w": 1000, "h": 1000, "c": "2026 3월 · 봄날의 피크닉"}, {"n": "wp_04_ex", "w": 1000, "h": 1000, "c": "2026 4월 · 벚꽃축제"}, {"n": "wp_04b_ex", "w": 1000, "h": 1000, "c": "2026 4월 · 봄캠핑"}, {"n": "wp_05b_ex", "w": 1000, "h": 1000, "c": "2026 5월 · 로즈데이"}, {"n": "wp_05_ex", "w": 1000, "h": 1000, "c": "2026 5월 · 가정의 달"}, {"n": "wp_06_ex", "w": 1000, "h": 1000, "c": "2026 6월 · 수박 탄 하남이"}, {"n": "wp_06b_ex", "w": 1000, "h": 1000, "c": "2026 6월 · 초여름 콘서트"}, {"n": "wpc_01", "w": 1600, "h": 900, "c": "2026 1월 · 떡국 (PC 1920×1080)"}, {"n": "wpm_01", "w": 720, "h": 1280, "c": "2026 1월 · 떡국 (모바일 1280×2276)"}]}, "hanam-wb": {"t": "하남시 · 2026 하반기 배경화면", "p": [{"n": "wp_07b_ex", "w": 1000, "h": 1000, "c": "2026 7월 · 해수욕장 하남이와 방울이"}, {"n": "wp_07_ex", "w": 1000, "h": 1000, "c": "2026 7월 · 등산하는 하남이와 방울이"}, {"n": "wp_08b_ex", "w": 1000, "h": 1000, "c": "2026 8월 · 도심의 불꽃놀이"}, {"n": "wp_08_ex", "w": 1000, "h": 1000, "c": "2026 8월 · 냉면이 좋아"}, {"n": "wp_09_ex", "w": 1000, "h": 1000, "c": "2026 9월 · 잠자리와 하남이"}, {"n": "wp_09b_ex", "w": 1000, "h": 1000, "c": "2026 9월 · 코스모스 꽃밭"}, {"n": "wp_10b_ex", "w": 1000, "h": 1000, "c": "2026 10월 · 영웅본색 하남이"}, {"n": "wp_10_ex", "w": 1000, "h": 1000, "c": "2026 10월 · 감 따는 하남이와 방울이"}, {"n": "wp_11_ex", "w": 1000, "h": 1000, "c": "2026 11월 · 김장하는 하남이와 방울이"}, {"n": "wp_11b_ex", "w": 1000, "h": 1000, "c": "2026 11월 · 다람쥐 하남이·토끼 방울이"}, {"n": "wp_12_ex", "w": 1000, "h": 1000, "c": "2026 12월 · 스키 타는 하남이"}, {"n": "wp_12b_ex", "w": 1000, "h": 1000, "c": "2026 12월 · 이글루에 사는 하남이"}, {"n": "wpc_12b", "w": 1600, "h": 900, "c": "2026 12월 · 이글루에 사는 하남이 (PC 1920×1080)"}, {"n": "wpm_12b", "w": 720, "h": 1280, "c": "2026 12월 · 이글루에 사는 하남이 (모바일 1280×2276)"}]}, "hanam-ph0": {"t": "하남시 · 메타세쿼이아길", "p": [{"n": "hanam_metasequoia_1", "w": 1000, "h": 1250}, {"n": "hanam_metasequoia_2", "w": 1000, "h": 1250}, {"n": "hanam_metasequoia_3", "w": 1000, "h": 1250}]}, "hanam-ph1": {"t": "하남시 · 핑크뮬리 명소", "p": [{"n": "hanam_pinkmuhly_1", "w": 1000, "h": 1250}, {"n": "hanam_pinkmuhly_2", "w": 1000, "h": 1250}, {"n": "hanam_pinkmuhly_3", "w": 1000, "h": 1250}]}, "hanam-ph2": {"t": "하남시 · 한강 자전거길", "p": [{"n": "hanam_hangangbike_1", "w": 1000, "h": 1250}, {"n": "hanam_hangangbike_2", "w": 1000, "h": 1250}, {"n": "hanam_hangangbike_3", "w": 1000, "h": 1250}]}, "hanam-ph3": {"t": "하남시 · 유니온타워 야경", "p": [{"n": "hanam_uniontower_1", "w": 1000, "h": 1250}, {"n": "hanam_uniontower_2", "w": 1000, "h": 1250}, {"n": "hanam_uniontower_3", "w": 1000, "h": 1250}]}, "hanam-sk-spring": {"t": "하남시 · 2026 봄 스킨", "p": [{"n": "hskin_spring_main", "w": 1600, "h": 670, "c": "2026 봄 스킨 · 메인 스킨"}, {"n": "hskin_spring_profile", "w": 700, "h": 700, "c": "2026 봄 스킨 · 프로필"}, {"n": "hskin_spring_tail", "w": 740, "h": 600, "c": "2026 봄 스킨 · 꼬리배너"}, {"n": "hskin_spring_w1", "w": 170, "h": 352, "c": "2026 봄 스킨 · 하단 위젯 1"}, {"n": "hskin_spring_w2", "w": 170, "h": 352, "c": "2026 봄 스킨 · 하단 위젯 2"}]}, "hanam-sk-summer": {"t": "하남시 · 2026 여름 스킨", "p": [{"n": "hskin_summer_main", "w": 1600, "h": 670, "c": "2026 여름 스킨 · 메인 스킨"}, {"n": "hskin_summer_profile", "w": 700, "h": 700, "c": "2026 여름 스킨 · 프로필"}, {"n": "hskin_summer_tail", "w": 740, "h": 600, "c": "2026 여름 스킨 · 꼬리배너"}, {"n": "hskin_summer_w1", "w": 170, "h": 352, "c": "2026 여름 스킨 · 하단 위젯 1"}, {"n": "hskin_summer_w2", "w": 170, "h": 352, "c": "2026 여름 스킨 · 하단 위젯 2"}]}, "hanam-sk-autumn": {"t": "하남시 · 2026 가을 스킨", "p": [{"n": "hskin_autumn_main", "w": 1600, "h": 670, "c": "2026 가을 스킨 · 메인 스킨"}, {"n": "hskin_autumn_profile", "w": 700, "h": 700, "c": "2026 가을 스킨 · 프로필"}, {"n": "hskin_autumn_tail", "w": 740, "h": 600, "c": "2026 가을 스킨 · 꼬리배너"}, {"n": "hskin_autumn_w1", "w": 170, "h": 352, "c": "2026 가을 스킨 · 하단 위젯 1"}, {"n": "hskin_autumn_w2", "w": 170, "h": 352, "c": "2026 가을 스킨 · 하단 위젯 2"}]}, "hanam-sk-winter": {"t": "하남시 · 2026 겨울 스킨", "p": [{"n": "hskin_winter_main", "w": 1600, "h": 670, "c": "2026 겨울 스킨 · 메인 스킨"}, {"n": "hskin_winter_profile", "w": 700, "h": 700, "c": "2026 겨울 스킨 · 프로필"}, {"n": "hskin_winter_tail", "w": 740, "h": 600, "c": "2026 겨울 스킨 · 꼬리배너"}, {"n": "hskin_winter_w1", "w": 170, "h": 352, "c": "2026 겨울 스킨 · 하단 위젯 1"}, {"n": "hskin_winter_w2", "w": 170, "h": 352, "c": "2026 겨울 스킨 · 하단 위젯 2"}]}, "namyangju-f": {"t": "남양주시 · 가을 단풍 맛집", "p": [{"n": "nyj_autumn_1", "w": 1000, "h": 1000}, {"n": "nyj_autumn_2", "w": 1000, "h": 1000}, {"n": "nyj_autumn_3", "w": 1000, "h": 1000}]}, "namyangju-0": {"t": "남양주시 · 야경이 예쁜 남양주", "p": [{"n": "nyj_night_1", "w": 1000, "h": 1000}, {"n": "nyj_night_2", "w": 1000, "h": 1000}, {"n": "nyj_night_3", "w": 1000, "h": 1000}]}, "namyangju-1": {"t": "남양주시 · 정약용 원컷 · 정월대보름", "p": [{"n": "nyj_jyy_daeboreum", "w": 1000, "h": 1250}]}, "namyangju-2": {"t": "남양주시 · 남양주 계곡", "p": [{"n": "nyj_valley_1", "w": 1000, "h": 1000}, {"n": "nyj_valley_3", "w": 1000, "h": 1000}]}, "namyangju-3": {"t": "남양주시 · 2025 트렌드 키워드 2탄", "p": [{"n": "nyj_trend_1", "w": 1000, "h": 1000}]}, "namyangju-4": {"t": "남양주시 · 첫눈 명소 남양주", "p": [{"n": "nyj_firstsnow_1", "w": 1000, "h": 1000}]}, "namyangju-5": {"t": "남양주시 · 크리스마스 실내 명소", "p": [{"n": "nyj_xmas_1", "w": 1000, "h": 1250}]}, "namyangju-6": {"t": "남양주시 · 힐링 숲 명소", "p": [{"n": "nyj_forest_1", "w": 1000, "h": 1000}]}, "namyangju-7": {"t": "남양주시 · 남양주 사찰 여행", "p": [{"n": "nyj_temple_1", "w": 1000, "h": 1000}]}, "namyangju-8": {"t": "남양주시 · 가을 드라이브 명소", "p": [{"n": "nyj_drive_1", "w": 1000, "h": 1000}]}, "namyangju-skin": {"t": "남양주시 · 2025 시즌 스킨", "p": [{"n": "skin_nyj_spring", "w": 1600, "h": 800}, {"n": "skin_nyj_summer", "w": 1600, "h": 800}, {"n": "skin_nyj_autumn", "w": 1600, "h": 800}, {"n": "skin_nyj_winter", "w": 1600, "h": 700}]}, "incheon-f": {"t": "인천광역시의회 · 인천 겨울 명소", "p": [{"n": "icc_winter_1", "w": 1000, "h": 1250}, {"n": "icc_winter_2", "w": 1000, "h": 1250}, {"n": "icc_winter_3", "w": 1000, "h": 1250}]}, "incheon-0": {"t": "인천광역시의회 · 인천 단풍 명소", "p": [{"n": "icc_autumn_1", "w": 1000, "h": 1250}, {"n": "icc_autumn_2", "w": 1000, "h": 1250}, {"n": "icc_autumn_3", "w": 1000, "h": 1250}]}, "incheon-1": {"t": "인천광역시의회 · 메리 크리스마스", "p": [{"n": "icc_xmas", "w": 1000, "h": 1250}]}, "incheon-2": {"t": "인천광역시의회 · 인천 해수욕장 추천", "p": [{"n": "icc_beach_1", "w": 1000, "h": 1250}]}, "incheon-3": {"t": "인천광역시의회 · 광복절", "p": [{"n": "icc_liberation", "w": 1000, "h": 1250}]}, "incheon-4": {"t": "인천광역시의회 · 이국적 풍경 명소", "p": [{"n": "icc_exotic_1", "w": 1000, "h": 1250}]}, "incheon-5": {"t": "인천광역시의회 · 제303회 임시회 의사일정", "p": [{"n": "icc_session303", "w": 1000, "h": 1251}]}, "incheon-6": {"t": "인천광역시의회 · 러닝 코스 추천", "p": [{"n": "icc_running_1", "w": 1000, "h": 1250}]}, "incheon-7": {"t": "인천광역시의회 · 인천 산책하기 좋은 곳", "p": [{"n": "icc_walk_1", "w": 1000, "h": 1250}]}, "incheon-8": {"t": "인천광역시의회 · 새해 인사", "p": [{"n": "icc_newyear", "w": 1000, "h": 1250}]}, "incheon-skin": {"t": "인천광역시의회 · 2025 시즌 스킨", "p": [{"n": "skin_icc_spring", "w": 1600, "h": 683}, {"n": "skin_icc_summer", "w": 1600, "h": 683}, {"n": "skin_icc_autumn", "w": 1600, "h": 683}, {"n": "skin_icc_winter", "w": 1600, "h": 683}]}, "reels-v": {"t": "릴스", "p": [{"v": "r01", "poster": "reel_r01", "w": 720, "h": 1280, "c": "2026 신년운세 · 하남시 · 2026.01"}, {"v": "r02", "poster": "reel_r02", "w": 720, "h": 1280, "c": "하남이 옷 입히기 · 하남시 · 2026.02"}, {"v": "r03", "poster": "hanam_reel_arborday", "w": 720, "h": 1280, "c": "식목일 · 하남시 · 2026.04"}, {"v": "r04", "poster": "reel_r04", "w": 720, "h": 1280, "c": "광복절 · 하남시 · 2026.08"}, {"v": "r05", "poster": "reel_r05", "w": 720, "h": 1280, "c": "추석 · 하남시 · 2026.09"}, {"v": "r06", "poster": "reel_r06", "w": 720, "h": 1280, "c": "정약용 · 민생회복 소비쿠폰 · 남양주시 · 2025.07"}, {"v": "r07", "poster": "reel_r07", "w": 720, "h": 1280, "c": "정약용 · 다산정약용문화제 · 남양주시 · 2025.09"}, {"v": "r08", "poster": "reel_r08", "w": 720, "h": 1280, "c": "정약용 · 전동 킥보드 주차 금지 · 남양주시 · 2025.11"}]}, "covers": {"t": "하남시 · 담다디 릴스 표지", "p": [{"n": "hanam_reel_damdadi12", "w": 720, "h": 1280}, {"n": "hanam_reel_damdadi13", "w": 720, "h": 1280}, {"n": "hanam_reel_damdadi16", "w": 720, "h": 1280}, {"n": "hanam_reel_damdadi17", "w": 720, "h": 1280}, {"n": "hanam_reel_damdadi18", "w": 720, "h": 1280}]}, "o-hwaseong": {"t": "화성도시공사", "p": [{"n": "hwaseong_cup_1", "w": 1000, "h": 1250}, {"n": "hwaseong_cup_2", "w": 1000, "h": 1250}]}, "o-suwon": {"t": "수원도시공사", "p": [{"n": "suwon_creator", "w": 1000, "h": 1250}, {"n": "suwon_supporters", "w": 1000, "h": 1250}]}, "o-gimpo": {"t": "김포시 브랜드검색", "p": [{"n": "gimpo_wide_festival", "w": 1200, "h": 449}, {"n": "gimpo_wide_spring", "w": 1200, "h": 449}, {"n": "gimpo_pcmain", "w": 472, "h": 472}]}, "o-namdong": {"t": "인천 남동구", "p": [{"n": "namdong_tree_1", "w": 1000, "h": 1000}, {"n": "namdong_mural_1", "w": 1000, "h": 1000}]}}</script>
+<script>
+{
+  const data = JSON.parse(document.getElementById('data').textContent);
+  const lb = document.getElementById('lb');
+  const track = lb.querySelector('.lb-track');
+  const title = lb.querySelector('.lb-title');
+  const count = lb.querySelector('.lb-count');
+  const prev = lb.querySelector('.lb-prev');
+  const next = lb.querySelector('.lb-next');
+  const closeBtn = lb.querySelector('.lb-x');
+  let group = null, pages = [], idx = 0, opener = null;
+
+  const vids = () => [...track.querySelectorAll('video')];
+  const pauseAll = () => vids().forEach(v => v.pause());
+  const playCurrent = () => {
+    const v = track.children[idx]?.querySelector('video');
+    if (v) v.play().catch(() => {});
+  };
+
+  const update = () => {
+    count.textContent = `${idx + 1} / ${pages.length}`;
+    prev.disabled = idx === 0;
+    next.disabled = idx === pages.length - 1;
+    lb.querySelector('.lb-nav').style.visibility = pages.length > 1 ? 'visible' : 'hidden';
+    const p = pages[idx];
+    title.textContent = p && p.c ? p.c : group.t;
+  };
+
+  const go = (i, smooth = true, play = false) => {
+    idx = Math.max(0, Math.min(pages.length - 1, i));
+    pauseAll();
+    track.scrollTo({ left: idx * track.clientWidth, behavior: smooth ? 'smooth' : 'auto' });
+    update();
+    if (play) playCurrent();
+  };
+
+  const slide = (p, n) => p.v
+    ? `<figure class="slide"><video src="video/${p.v}.mp4" poster="img/${p.poster}.webp" width="${p.w}" height="${p.h}" controls playsinline preload="metadata" aria-label="${n + 1}번째 영상"></video></figure>`
+    : `<figure class="slide${p.h / p.w > 2 ? ' tall' : ''}"><img src="img/${p.n}.webp" width="${p.w}" height="${p.h}" alt="${n + 1}번째 이미지"></figure>`;
+
+  const open = (key, i, btn) => {
+    const g = data[key];
+    if (!g) return;
+    group = g; pages = g.p; opener = btn;
+    track.innerHTML = pages.map(slide).join('');
+    lb.hidden = false;
+    document.documentElement.classList.add('lock');
+    idx = Math.max(0, Math.min(pages.length - 1, i));
+    track.scrollLeft = idx * track.clientWidth;
+    update();
+    playCurrent();
+    requestAnimationFrame(() => { track.scrollLeft = idx * track.clientWidth; });
+    closeBtn.focus({ preventScroll: true });
+  };
+
+  const close = () => {
+    pauseAll();
+    lb.hidden = true;
+    track.innerHTML = '';
+    document.documentElement.classList.remove('lock');
+    if (opener) opener.focus({ preventScroll: true });
+  };
+
+  // header floats on the blue hero, then turns solid
+  const topBar = document.querySelector('.top'), heroEl = document.querySelector('.hero');
+  if (topBar && heroEl && 'IntersectionObserver' in window) {
+    const heroWatch = new IntersectionObserver(([en]) => topBar.classList.toggle('over', en.isIntersecting), { rootMargin: '-64px 0px 0px 0px' });
+    heroWatch.observe(heroEl);
+  }
+
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let lastPtr = 'mouse';
+  document.addEventListener('pointerdown', e => { lastPtr = e.pointerType; }, true);
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-g]');
+    if (!b) return;
+    const i = Number(b.dataset.i) || 0;
+    // touch: play the same fan-out the mouse sees on hover, then open
+    if (!reduce && e.detail > 0 && lastPtr !== 'mouse' && b.matches('.stack,.plus') && !b.classList.contains('tap')) {
+      b.classList.add('tap');
+      setTimeout(() => { open(b.dataset.g, i, b); b.classList.remove('tap'); }, 380);
+    } else if (!b.classList.contains('tap')) open(b.dataset.g, i, b);
+  });
+  closeBtn.addEventListener('click', close);
+  prev.addEventListener('click', () => go(idx - 1, true, true));
+  next.addEventListener('click', () => go(idx + 1, true, true));
+  lb.addEventListener('click', e => {
+    if (e.target === lb || e.target.classList.contains('slide') || e.target === track) close();
+  });
+  let t = 0;
+  track.addEventListener('scroll', () => {
+    clearTimeout(t);
+    t = setTimeout(() => {
+      const i = Math.round(track.scrollLeft / track.clientWidth);
+      if (i !== idx) { idx = i; pauseAll(); update(); }
+    }, 80);
+  }, { passive: true });
+  window.addEventListener('resize', () => { if (!lb.hidden) go(idx, false); });
+  document.addEventListener('keydown', e => {
+    if (lb.hidden) return;
+    if (e.key === 'Escape') close();
+    else if (e.key === 'ArrowRight') go(idx + 1, true, true);
+    else if (e.key === 'ArrowLeft') go(idx - 1, true, true);
+  });
+
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll('.stack').forEach(s => {
+      let raf = 0, px = 0, py = 0;
+      const set = () => { raf = 0; s.style.setProperty('--px', px.toFixed(3)); s.style.setProperty('--py', py.toFixed(3)); };
+      s.addEventListener('pointermove', e => {
+        if (e.pointerType !== 'mouse') return;
+        const r = s.getBoundingClientRect();
+        px = Math.max(-1, Math.min(1, (e.clientX - r.left) / r.width * 2 - 1));
+        py = Math.max(-1, Math.min(1, (e.clientY - r.top) / r.height * 2 - 1));
+        if (!raf) raf = requestAnimationFrame(set);
+      });
+      s.addEventListener('pointerleave', () => { px = 0; py = 0; if (!raf) raf = requestAnimationFrame(set); });
+    });
+  }
+
+  // season skins: tabs, arrows, swipe / mouse drag, centred slides
+  document.querySelectorAll('.sea').forEach(sea => {
+    const track = sea.querySelector('.sea-track');
+    const slides = [...track.children];
+    const tabs = [...sea.querySelectorAll('.sea-tabs button')];
+    const prevB = sea.querySelector('.sea-prev'), nextB = sea.querySelector('.sea-next');
+    const num = sea.querySelector('.sea-n');
+    const pad = n => String(n).padStart(2, '0');
+    let cur = 0, down = false, dragging = false, sx = 0, sl = 0, suppress = false, st = 0;
+    const centre = s => s.offsetLeft + s.offsetWidth / 2;
+    const nearest = () => {
+      const mid = track.scrollLeft + track.clientWidth / 2;
+      let best = 0, bd = Infinity;
+      slides.forEach((s, j) => { const d = Math.abs(centre(s) - mid); if (d < bd) { bd = d; best = j; } });
+      return best;
+    };
+    const mark = i => {
+      cur = i;
+      slides.forEach((s, j) => s.classList.toggle('on', j === i));
+      tabs.forEach((t, j) => t.setAttribute('aria-current', j === i ? 'true' : 'false'));
+      prevB.disabled = i === 0;
+      nextB.disabled = i === slides.length - 1;
+      num.textContent = `${pad(i + 1)} / ${pad(slides.length)}`;
+    };
+    const go = (i, smooth = true) => {
+      i = Math.max(0, Math.min(slides.length - 1, i));
+      track.scrollTo({ left: centre(slides[i]) - track.clientWidth / 2, behavior: smooth && !reduce ? 'smooth' : 'auto' });
+      mark(i);
+    };
+    tabs.forEach((t, j) => t.addEventListener('click', () => go(j)));
+    prevB.addEventListener('click', () => go(cur - 1));
+    nextB.addEventListener('click', () => go(cur + 1));
+    track.addEventListener('scroll', () => {
+      clearTimeout(st);
+      st = setTimeout(() => { if (!dragging) { const n = nearest(); if (n !== cur) mark(n); } }, 70);
+    }, { passive: true });
+    track.addEventListener('pointerdown', e => {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      down = true; dragging = false; sx = e.clientX; sl = track.scrollLeft;
+    });
+    track.addEventListener('pointermove', e => {
+      if (!down) return;
+      const dx = e.clientX - sx;
+      if (!dragging && Math.abs(dx) > 6) { dragging = true; track.classList.add('drag'); track.setPointerCapture(e.pointerId); }
+      if (dragging) track.scrollLeft = sl - dx;
+    });
+    const end = e => {
+      if (!down) return;
+      down = false;
+      if (!dragging) return;
+      dragging = false;
+      track.classList.remove('drag');
+      suppress = true; setTimeout(() => { suppress = false; }, 0);
+      const dx = e.clientX - sx, n = nearest();
+      go(n !== cur ? n : Math.abs(dx) > 50 ? cur + (dx < 0 ? 1 : -1) : cur);
+    };
+    track.addEventListener('pointerup', end);
+    track.addEventListener('pointercancel', end);
+    track.addEventListener('dragstart', e => e.preventDefault());
+    // a click on a side (inactive) season moves to it instead of opening the viewer
+    track.addEventListener('click', e => {
+      if (suppress) { e.preventDefault(); e.stopPropagation(); return; }
+      const s = e.target.closest('.ss');
+      if (s && !s.classList.contains('on')) { e.preventDefault(); e.stopPropagation(); go(slides.indexOf(s)); }
+    }, true);
+    window.addEventListener('resize', () => go(cur, false));
+    mark(0);
+  });
+
+  document.querySelectorAll('[data-copy]').forEach(b => {
+    b.addEventListener('click', async () => {
+      const label = b.textContent;
+      try {
+        await navigator.clipboard.writeText(b.dataset.copy);
+        b.textContent = '복사됨';
+      } catch (err) {
+        b.textContent = '직접 복사해 주세요';
+      }
+      setTimeout(() => { b.textContent = label; }, 1600);
+    });
+  });
+}
+
+</script>
+</body>
+</html>
